@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — Your Name</title>
+  <meta name="description" content="Learn more about Your Name — background, interests, philosophy, and what drives the work.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236d28d9'/><text y='.9em' font-size='70' x='15' fill='white' font-weight='900'>Y</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="about">
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <header id="navbar" role="banner">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="nav-logo-mark" data-nav-initials>YN</div><span class="nav-logo-text" data-nav-name>Your Name</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link active">About</a>
+        <a href="projects.html" class="nav-link">Work</a>
+        <a href="blog.html" class="nav-link">Blog</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode"><i class="ph ph-moon"></i></button>
+        <a href="contact.html" class="btn btn-primary btn-sm">Hire Me</a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <nav id="nav-mobile" class="nav-mobile" aria-label="Mobile navigation">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="projects.html" class="nav-link">Work</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </nav>
+
+  <main id="main-content" style="padding-top:var(--nav-height)">
+
+    <!-- Hero -->
+    <section class="section">
+      <div class="aurora-bg" aria-hidden="true"><div class="aurora-blob aurora-blob--1"></div></div>
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image-wrapper reveal-left">
+            <div class="about-image-dots" aria-hidden="true"></div>
+            <div data-profile-img style="border-radius:var(--radius-xl);overflow:hidden;aspect-ratio:4/5">
+              <div class="about-image-placeholder">YN</div>
+            </div>
+            <div class="about-image-accent" aria-hidden="true"></div>
+          </div>
+          <div class="about-content reveal-right">
+            <span class="section-label">About Me</span>
+            <h1 class="section-title" style="font-size:var(--text-5xl)">Hi, I'm <span class="gradient-text" data-nav-name>Your Name</span></h1>
+            <div class="about-text" data-about-text></div>
+            <div class="about-philosophy reveal">
+              <p data-philosophy>"Technology becomes powerful when it solves real problems and creates meaningful experiences."</p>
+              <div class="about-philosophy-author">— My personal philosophy</div>
+            </div>
+            <div class="hero-actions mt-6">
+              <a href="contact.html" class="btn btn-primary"><i class="ph ph-paper-plane-tilt"></i> Get in Touch</a>
+              <a href="assets/documents/resume.pdf" class="btn btn-secondary" data-resume download><i class="ph ph-download-simple"></i> Download Resume</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Facts -->
+    <section class="section" style="padding-top:0" aria-label="Quick facts">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Quick Facts</span>
+          <h2 class="section-title">Who I <span class="gradient-text">Am</span></h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-5)" class="stagger-children">
+          <div class="interest-card"><span class="interest-icon">📍</span><div><div class="interest-title" data-hero-location>Your Location</div><div class="interest-desc">Based here, open to remote</div></div></div>
+          <div class="interest-card"><span class="interest-icon">💻</span><div><div class="interest-title">Software Developer</div><div class="interest-desc">My professional focus</div></div></div>
+          <div class="interest-card"><span class="interest-icon">📚</span><div><div class="interest-title" data-current-learning>TypeScript, Cloud</div><div class="interest-desc">Currently learning</div></div></div>
+          <div class="interest-card"><span class="interest-icon">🎯</span><div><div class="interest-title">Meaningful Products</div><div class="interest-desc">What I love building</div></div></div>
+          <div class="interest-card"><span class="interest-icon">🌱</span><div><div class="interest-title">Open Source</div><div class="interest-desc">Contributor and learner</div></div></div>
+          <div class="interest-card"><span class="interest-icon">☕</span><div><div class="interest-title">Coffee & Code</div><div class="interest-desc">My daily ritual</div></div></div>
+          <div class="interest-card"><span class="interest-icon">🎵</span><div><div class="interest-title">Music</div><div class="interest-desc">My background companion</div></div></div>
+          <div class="interest-card"><span class="interest-icon">📖</span><div><div class="interest-title">Reading</div><div class="interest-desc">Tech books and beyond</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Currently Learning -->
+    <section class="section" aria-label="Currently learning">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Always Growing</span>
+          <h2 class="section-title">What I'm <span class="gradient-text">Learning</span></h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--space-5)" id="learning-grid" class="stagger-children"></div>
+      </div>
+    </section>
+
+    <!-- Tools I Use -->
+    <section class="section" aria-label="Favourite tools">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">My Setup</span>
+          <h2 class="section-title">Favourite <span class="gradient-text">Tools</span></h2>
+        </div>
+        <div class="tools-grid stagger-children">
+          <div class="tool-card"><div class="tool-icon">💻</div><div><div class="tool-name">VS Code</div><div class="tool-desc">Primary code editor</div></div></div>
+          <div class="tool-card"><div class="tool-icon">🐙</div><div><div class="tool-name">GitHub</div><div class="tool-desc">Version control</div></div></div>
+          <div class="tool-card"><div class="tool-icon">🎨</div><div><div class="tool-name">Figma</div><div class="tool-desc">UI design & prototyping</div></div></div>
+          <div class="tool-card"><div class="tool-icon">🐧</div><div><div class="tool-name">Linux / WSL</div><div class="tool-desc">Development environment</div></div></div>
+          <div class="tool-card"><div class="tool-icon">🌐</div><div><div class="tool-name">Chrome DevTools</div><div class="tool-desc">Debugging & profiling</div></div></div>
+          <div class="tool-card"><div class="tool-icon">📮</div><div><div class="tool-name">Postman</div><div class="tool-desc">API testing</div></div></div>
+          <div class="tool-card"><div class="tool-icon">🗒</div><div><div class="tool-name">Notion</div><div class="tool-desc">Notes & planning</div></div></div>
+          <div class="tool-card"><div class="tool-icon">🐳</div><div><div class="tool-name">Docker</div><div class="tool-desc">Containerisation</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" style="padding-top:0" aria-label="Contact CTA">
+      <div class="container">
+        <div class="card reveal" style="text-align:center;padding:var(--space-16);background:var(--gradient-card);max-width:700px;margin:0 auto">
+          <h2 style="font-size:var(--text-3xl);margin-bottom:var(--space-4)">Want to work <span class="gradient-text">together</span>?</h2>
+          <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:var(--space-6)">I'm open to freelance projects, full-time roles, and interesting collaborations. Let's talk.</p>
+          <a href="contact.html" class="btn btn-primary btn-lg"><i class="ph ph-paper-plane-tilt"></i> Get in Touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copy">© <span class="copyright-year"></span> <span data-footer-name>Your Name</span>. All rights reserved.</p>
+        <a href="index.html" class="btn btn-ghost btn-sm">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i class="ph ph-arrow-up"></i></button>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="data/config.js"></script>
+  <script src="data/skills.js"></script>
+  <script src="data/experience.js"></script>
+  <script src="js/utilities.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/home-builder.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function initAboutPage() {
+      buildHeroSection();
+      buildAboutSection();
+      // Learning grid
+      const grid = document.getElementById('learning-grid');
+      if (grid && typeof LEARNING_DATA !== 'undefined') {
+        grid.innerHTML = LEARNING_DATA.map(l => `
+          <div class="learning-card reveal">
+            <div class="learning-header">
+              <h3 class="learning-topic">${escapeHTML(l.topic)}</h3>
+              <span class="badge badge-primary">${escapeHTML(l.status)}</span>
+            </div>
+            <span class="learning-category">${escapeHTML(l.category)}</span>
+            <p class="learning-reason">${escapeHTML(l.reason)}</p>
+            <div class="learning-progress-row">
+              <span class="learning-status">${escapeHTML(l.status)}</span>
+              <span class="learning-pct">${l.progress}%</span>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" style="transform:scaleX(${l.progress/100})"></div></div>
+            ${l.resource ? `<p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-3)">📖 ${escapeHTML(l.resource)}</p>` : ''}
+          </div>
+        `).join('');
+      }
+      initScrollReveal();
+      initCountUp();
+    }
+    document.addEventListener('DOMContentLoaded', initAboutPage);
+  </script>
+</body>
+</html>
