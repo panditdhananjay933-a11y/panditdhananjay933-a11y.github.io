@@ -1,0 +1,81 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build deployment artifact
+        run: |
+          # Create a clean staging directory
+          mkdir -p _site
+
+          # Copy the actual website files from "personal website/" to the root
+          # rsync preserves structure and handles the space in the folder name
+          rsync -av --exclude='.git' "personal website/" _site/
+
+          # Ensure CNAME is present so GitHub Pages keeps the custom domain
+          cp CNAME _site/CNAME
+
+          # Ensure .nojekyll is present so Jekyll does not process the site
+          # and does not strip files/folders that start with underscore or dot
+          touch _site/.nojekyll
+
+          # Remove PHP backend files — GitHub Pages cannot execute PHP.
+          # These files would be served as plain text, exposing implementation
+          # details and confusing visitors. Remove them from the artifact.
+          rm -rf _site/admin
+          rm -rf _site/api
+          rm -rf _site/includes
+          rm -rf _site/database
+
+          # Verify the required public files exist
+          echo "=== Verifying deployment artifact ==="
+          for f in index.html robots.txt sitemap.xml about.html projects.html contact.html; do
+            if [ -f "_site/$f" ]; then
+              echo "  OK  $f"
+            else
+              echo "  MISSING  $f"
+            fi
+          done
+          for d in css js assets; do
+            if [ -d "_site/$d" ]; then
+              echo "  OK  $d/"
+            else
+              echo "  MISSING  $d/"
+            fi
+          done
+          echo "=== Artifact root ==="
+          ls -la _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,17 +1,19 @@
 User-agent: *
 Allow: /
 
-# Block admin area from all bots
+# Private backend directories (PHP — not served by GitHub Pages, excluded from deployment)
 Disallow: /admin/
 Disallow: /api/
 Disallow: /includes/
-Disallow: /uploads/documents/
 Disallow: /database/
 
-# Allow important public files
-Allow: /sitemap.xml
-Allow: /assets/
+# Private uploaded documents
+Disallow: /uploads/documents/
+
+# Allow static assets explicitly
 Allow: /css/
 Allow: /js/
+Allow: /assets/
+Allow: /data/
 
 Sitemap: https://panditdhananjay.com.np/sitemap.xml
