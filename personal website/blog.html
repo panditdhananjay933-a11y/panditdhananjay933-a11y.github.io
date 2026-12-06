@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog — Pandit Dhananjay</title>
+  <meta name="description" content="Articles on web development, programming, technology, and the journey of continuous learning.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236d28d9'/><text y='.9em' font-size='58' x='12' fill='white' font-weight='900' font-family='sans-serif'>PD</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="blog">
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <header id="navbar" role="banner">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="nav-logo-mark" data-nav-initials>PD</div><span class="nav-logo-text" data-nav-name>Pandit Dhananjay</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="projects.html" class="nav-link">Work</a>
+        <a href="blog.html" class="nav-link active">Blog</a>
+        <a href="playground.html" class="nav-link">Playground</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode"><i class="ph ph-moon"></i></button>
+        <a href="contact.html" class="btn btn-primary btn-sm">Hire Me</a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <nav id="nav-mobile" class="nav-mobile" aria-label="Mobile navigation">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="projects.html" class="nav-link">Work</a>
+    <a href="blog.html" class="nav-link">Blog</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </nav>
+
+  <main id="main-content" style="padding-top:var(--nav-height)">
+    <!-- Page Header -->
+    <section class="section" style="padding-bottom:var(--space-10)">
+      <div class="aurora-bg" aria-hidden="true"><div class="aurora-blob aurora-blob--1"></div></div>
+      <div class="container">
+        <div class="reveal">
+          <span class="section-label">Writing & Thinking</span>
+          <h1 class="section-title" style="font-size:var(--text-6xl)">Blog &amp; <span class="gradient-text">Articles</span></h1>
+          <p class="section-subtitle" style="max-width:600px">Thoughts on development, design, technology, and the journey of continuous learning. Currently drafting — check back soon!</p>
+        </div>
+
+        <!-- Search + Filters -->
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-5);margin-top:var(--space-10)" class="reveal">
+          <div class="search-bar" style="flex:1;max-width:360px">
+            <i class="ph ph-magnifying-glass search-icon" aria-hidden="true"></i>
+            <label for="blog-search" class="sr-only">Search articles</label>
+            <input id="blog-search" type="search" placeholder="Search articles…" autocomplete="off">
+          </div>
+          <div class="project-filters" role="group" aria-label="Filter by category">
+            <button class="filter-btn blog-filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn blog-filter-btn" data-filter="web-development">Web Dev</button>
+            <button class="filter-btn blog-filter-btn" data-filter="programming">Programming</button>
+            <button class="filter-btn blog-filter-btn" data-filter="technology">Technology</button>
+            <button class="filter-btn blog-filter-btn" data-filter="learning">Learning</button>
+            <button class="filter-btn blog-filter-btn" data-filter="career">Career</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog Grid -->
+    <section class="section" style="padding-top:0" aria-label="Articles">
+      <div class="container">
+        <div id="blog-grid" class="blog-grid"></div>
+      </div>
+    </section>
+
+    <!-- Newsletter CTA -->
+    <section class="section" aria-label="Newsletter">
+      <div class="container">
+        <div class="card reveal" style="text-align:center;padding:var(--space-12);max-width:600px;margin:0 auto;background:var(--gradient-card)">
+          <div style="font-size:2.5rem;margin-bottom:var(--space-4)">✍</div>
+          <h2 style="font-size:var(--text-3xl);margin-bottom:var(--space-3)">Writing in progress</h2>
+          <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:var(--space-6)">I'm currently working on articles about web development, design, and my learning journey. All posts above are drafts — real articles coming soon.</p>
+          <a href="contact.html" class="btn btn-primary"><i class="ph ph-envelope"></i> Get in Touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copy">© <span class="copyright-year"></span> <span data-footer-name>Pandit Dhananjay</span>. All rights reserved.</p>
+        <a href="index.html" class="btn btn-ghost btn-sm">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i class="ph ph-arrow-up"></i></button>
+  <div id="toast-container" aria-live="polite"></div>
+  <div id="command-palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="command-box">
+      <div class="command-search"><i class="ph ph-magnifying-glass command-search-icon"></i><label for="command-input" class="sr-only">Search</label><input class="command-input" id="command-input" type="text" placeholder="Search or jump to…" autocomplete="off"><span class="command-hint">ESC to close</span></div>
+      <div class="command-results" id="command-results" role="listbox"></div>
+      <div class="command-footer"><span class="command-footer-hint"><kbd class="command-kbd">↑↓</kbd> Navigate</span><span class="command-footer-hint"><kbd class="command-kbd">↵</kbd> Select</span></div>
+    </div>
+  </div>
+
+  <script src="data/config.js"></script>
+  <script src="data/blog-posts.js"></script>
+  <script src="js/utilities.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/blog.js"></script>
+  <script src="js/command-palette.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Block admin area from all bots
+Disallow: /admin/
+Disallow: /api/
+Disallow: /includes/
+Disallow: /uploads/documents/
+Disallow: /database/
+
+# Allow important public files
+Allow: /sitemap.xml
+Allow: /assets/
+Allow: /css/
+Allow: /js/
+
+Sitemap: https://panditdhananjay.com.np/sitemap.xml

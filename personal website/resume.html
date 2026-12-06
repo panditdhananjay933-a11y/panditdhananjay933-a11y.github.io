@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume — Pandit Dhananjay</title>
+  <meta name="description" content="Resume and experience of Pandit Dhananjay — Software Developer & Creative Technologist.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236d28d9'/><text y='.9em' font-size='58' x='12' fill='white' font-weight='900' font-family='sans-serif'>PD</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="resume">
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <header id="navbar" role="banner">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="nav-logo-mark" data-nav-initials>PD</div><span class="nav-logo-text" data-nav-name>Pandit Dhananjay</span></a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="projects.html" class="nav-link">Work</a>
+        <a href="resume.html" class="nav-link active">Resume</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" aria-label="Toggle dark mode"><i class="ph ph-moon"></i></button>
+        <a href="assets/documents/resume.pdf" class="btn btn-primary btn-sm" data-resume download><i class="ph ph-download-simple"></i> Download CV</a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <nav id="nav-mobile" class="nav-mobile" aria-label="Mobile navigation">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="projects.html" class="nav-link">Work</a>
+    <a href="resume.html" class="nav-link">Resume</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+  </nav>
+
+  <main id="main-content" style="padding-top:var(--nav-height)">
+    <section class="section">
+      <div class="aurora-bg" aria-hidden="true"><div class="aurora-blob aurora-blob--1"></div></div>
+      <div class="container container--narrow">
+
+        <!-- Page Header + Download -->
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-6);flex-wrap:wrap;margin-bottom:var(--space-12)" class="reveal">
+          <div>
+            <span class="section-label">Career Profile</span>
+            <h1 class="section-title" style="font-size:var(--text-5xl)">My <span class="gradient-text">Resume</span></h1>
+            <p style="color:var(--text-secondary);max-width:500px;line-height:1.8">A complete overview of my experience, education, skills, and what I'm looking for next.</p>
+          </div>
+          <div style="display:flex;gap:var(--space-3);flex-wrap:wrap;margin-top:var(--space-4)">
+            <a href="assets/documents/resume.pdf" class="btn btn-primary" data-resume download>
+              <i class="ph ph-download-simple"></i> Download PDF
+            </a>
+            <button onclick="window.print()" class="btn btn-secondary">
+              <i class="ph ph-printer"></i> Print
+            </button>
+          </div>
+        </div>
+
+        <!-- Professional Summary -->
+        <div class="card reveal" style="margin-bottom:var(--space-10);background:var(--gradient-card)">
+          <div style="display:flex;align-items:center;gap:var(--space-5)">
+            <div data-profile-img style="width:80px;height:80px;flex-shrink:0;border-radius:50%;overflow:hidden">
+              <div style="width:100%;height:100%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-size:var(--text-2xl);font-weight:900;color:#fff;font-family:var(--font-heading)" data-nav-initials>PD</div>
+            </div>
+            <div style="flex:1">
+              <h2 style="font-size:var(--text-2xl);margin-bottom:var(--space-1)" data-nav-name>Pandit Dhananjay</h2>
+              <p style="color:var(--accent-primary);font-weight:600;margin-bottom:var(--space-1)">Software Developer &amp; Creative Technologist</p>
+              <p style="font-size:var(--text-sm);color:var(--text-muted)" data-hero-location>Nepal</p>
+            </div>
+            <div style="display:flex;gap:var(--space-3)">
+              <a href="#" class="hero-social-link" data-social="github" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo"></i></a>
+              <a href="#" class="hero-social-link" data-social="linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+              <a href="mailto:" class="hero-social-link" data-hero-email aria-label="Email"><i class="ph ph-envelope"></i></a>
+            </div>
+          </div>
+          <div class="divider" style="margin:var(--space-5) 0"></div>
+          <p style="color:var(--text-secondary);line-height:1.9;font-size:var(--text-base)" data-about-text>
+            I'm a software developer passionate about building things that live on the internet — from pixel-perfect interfaces to scalable backend systems.
+          </p>
+        </div>
+
+        <!-- Skills Summary -->
+        <div class="reveal" style="margin-bottom:var(--space-10)">
+          <h2 style="font-size:var(--text-2xl);margin-bottom:var(--space-6)">Core <span class="gradient-text">Skills</span></h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--space-4)" id="resume-skills"></div>
+        </div>
+
+        <!-- Experience -->
+        <div class="reveal" style="margin-bottom:var(--space-10)">
+          <h2 style="font-size:var(--text-2xl);margin-bottom:var(--space-8)">Work <span class="gradient-text">Experience</span></h2>
+          <div class="timeline" id="resume-experience"></div>
+        </div>
+
+        <!-- Education -->
+        <div class="reveal" style="margin-bottom:var(--space-10)">
+          <h2 style="font-size:var(--text-2xl);margin-bottom:var(--space-8)">Education</h2>
+          <div class="timeline" id="resume-education"></div>
+        </div>
+
+        <!-- Certifications -->
+        <div class="reveal" style="margin-bottom:var(--space-10)">
+          <h2 style="font-size:var(--text-2xl);margin-bottom:var(--space-6)">Certifications &amp; Training</h2>
+          <div class="cert-grid" id="resume-certs"></div>
+        </div>
+
+        <!-- Why Work With Me -->
+        <div class="card reveal" style="margin-bottom:var(--space-10);text-align:center;padding:var(--space-10);background:var(--gradient-card)">
+          <h2 style="font-size:var(--text-3xl);margin-bottom:var(--space-6)">Why Work <span class="gradient-text">With Me?</span></h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--space-5);text-align:left">
+            <div class="service-card" style="padding:var(--space-5)"><div style="font-size:1.5rem;margin-bottom:var(--space-3)">🎯</div><h3 style="font-size:var(--text-base);margin-bottom:var(--space-2)">Problem Solver</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">I focus on understanding the actual problem before writing a line of code.</p></div>
+            <div class="service-card" style="padding:var(--space-5)"><div style="font-size:1.5rem;margin-bottom:var(--space-3)">📚</div><h3 style="font-size:var(--text-base);margin-bottom:var(--space-2)">Always Learning</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">I genuinely enjoy learning new technologies and approaches.</p></div>
+            <div class="service-card" style="padding:var(--space-5)"><div style="font-size:1.5rem;margin-bottom:var(--space-3)">🔍</div><h3 style="font-size:var(--text-base);margin-bottom:var(--space-2)">Detail-Oriented</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">I care about the small things — because the small things add up.</p></div>
+            <div class="service-card" style="padding:var(--space-5)"><div style="font-size:1.5rem;margin-bottom:var(--space-3)">💬</div><h3 style="font-size:var(--text-base);margin-bottom:var(--space-2)">Communicates Well</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">I can explain technical decisions clearly to non-technical stakeholders.</p></div>
+            <div class="service-card" style="padding:var(--space-5)"><div style="font-size:1.5rem;margin-bottom:var(--space-3)">🤝</div><h3 style="font-size:var(--text-base);margin-bottom:var(--space-2)">Team Player</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">I enjoy collaborative environments and learn from everyone around me.</p></div>
+            <div class="service-card" style="padding:var(--space-5)"><div style="font-size:1.5rem;margin-bottom:var(--space-3)">🚀</div><h3 style="font-size:var(--text-base);margin-bottom:var(--space-2)">Passionate</h3><p style="font-size:var(--text-sm);color:var(--text-secondary)">Technology isn't just a job. I genuinely love building things.</p></div>
+          </div>
+
+          <div style="margin-top:var(--space-8)">
+            <a href="contact.html" class="btn btn-primary btn-lg"><i class="ph ph-paper-plane-tilt"></i> Get in Touch</a>
+            <a href="assets/documents/resume.pdf" class="btn btn-secondary btn-lg" data-resume download style="margin-left:var(--space-3)"><i class="ph ph-download-simple"></i> Download CV</a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-copy">© <span class="copyright-year"></span> <span data-footer-name>Pandit Dhananjay</span>. All rights reserved.</p>
+        <a href="index.html" class="btn btn-ghost btn-sm">← Back to Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i class="ph ph-arrow-up"></i></button>
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="data/config.js"></script>
+  <script src="data/skills.js"></script>
+  <script src="data/experience.js"></script>
+  <script src="js/utilities.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/home-builder.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    function initResumePage() {
+      // Skills summary
+      const skillsEl = document.getElementById('resume-skills');
+      if (skillsEl && typeof SKILLS_DATA !== 'undefined') {
+        skillsEl.innerHTML = SKILLS_DATA.categories.map(cat => `
+          <div class="card" style="padding:var(--space-4)">
+            <div style="font-size:var(--text-xs);font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:var(--space-3)">${escapeHTML(cat.label)}</div>
+            <div style="display:flex;flex-wrap:wrap;gap:var(--space-2)">${cat.skills.map(s=>`<span class="tag">${escapeHTML(s.name)}</span>`).join('')}</div>
+          </div>`).join('');
+      }
+
+      // Experience
+      const expEl = document.getElementById('resume-experience');
+      if (expEl && typeof EXPERIENCE_DATA !== 'undefined') {
+        expEl.innerHTML = EXPERIENCE_DATA.map(e => renderTimelineItem(e)).join('');
+      }
+
+      // Education
+      const eduEl = document.getElementById('resume-education');
+      if (eduEl && typeof EDUCATION_DATA !== 'undefined') {
+        eduEl.innerHTML = EDUCATION_DATA.map(e => renderEduItem(e)).join('');
+      }
+
+      // Certifications
+      const certEl = document.getElementById('resume-certs');
+      if (certEl && typeof CERTIFICATIONS_DATA !== 'undefined') {
+        certEl.innerHTML = CERTIFICATIONS_DATA.map(c => `
+          <div class="cert-card">
+            <div class="cert-icon">🏅</div>
+            <div class="cert-title">${escapeHTML(c.title)}</div>
+            <div class="cert-issuer">${escapeHTML(c.issuer)}</div>
+            <div class="cert-date">${escapeHTML(c.date)}</div>
+            <p class="cert-desc">${escapeHTML(c.description)}</p>
+            <div class="cert-links">
+              ${c.credentialUrl ? `<a href="${c.credentialUrl}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm"><i class="ph ph-link"></i> Verify</a>` : ''}
+            </div>
+          </div>`).join('');
+      }
+
+      buildHeroSection();
+      initScrollReveal();
+    }
+  </script>
+</body>
+</html>

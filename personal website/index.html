@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO -->
+  <title>Pandit Dhananjay — Software Developer &amp; Creative Technologist</title>
+  <meta name="description" content="Personal portfolio of Pandit Dhananjay — software developer and creative technologist from Nepal. Specializing in web development, UI/UX design, and innovative digital experiences.">
+  <meta name="keywords" content="Pandit Dhananjay, software developer Nepal, web developer, frontend developer, portfolio, creative technologist">
+  <meta name="author" content="Pandit Dhananjay">
+  <link rel="canonical" href="https://panditdhananjay.com.np/">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="profile">
+  <meta property="og:title"       content="Pandit Dhananjay — Software Developer & Creative Technologist">
+  <meta property="og:description" content="Personal portfolio of Pandit Dhananjay — software developer and creative technologist from Nepal.">
+  <meta property="og:url"         content="https://panditdhananjay.com.np/">
+  <meta property="og:image"       content="https://panditdhananjay.com.np/assets/images/og-image.jpg">
+  <meta property="og:site_name"   content="Pandit Dhananjay">
+  <meta property="profile:first_name" content="Pandit">
+  <meta property="profile:last_name"  content="Dhananjay">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Pandit Dhananjay — Software Developer">
+  <meta name="twitter:description" content="Software developer and creative technologist from Nepal.">
+  <meta name="twitter:image"       content="https://panditdhananjay.com.np/assets/images/og-image.jpg">
+
+  <!-- Schema.org Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Pandit Dhananjay",
+    "url": "https://panditdhananjay.com.np",
+    "jobTitle": "Software Developer & Creative Technologist",
+    "description": "Software developer and creative technologist from Nepal specializing in web development and digital experiences.",
+    "address": { "@type": "PostalAddress", "addressCountry": "NP" },
+    "sameAs": []
+  }
+  </script>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236d28d9'/><text y='.88em' font-size='58' x='12' fill='white' font-weight='900' font-family='sans-serif'>PD</text></svg>">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" defer></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="home">
+
+  <a href="#main-content" class="skip-to-content">Skip to main content</a>
+
+  <!-- Loading Screen -->
+  <div id="page-loader" aria-hidden="true">
+    <div class="loader-logo">PD</div>
+    <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+    <p class="loader-text">Crafting Digital Experiences</p>
+  </div>
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor-dot"  aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ═══ NAV ═══════════════════════════════════════════════ -->
+  <header id="navbar" role="banner">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Pandit Dhananjay — Home">
+        <div class="nav-logo-mark">PD</div>
+        <span class="nav-logo-text">Pandit Dhananjay</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#hero"       class="nav-link active">Home</a>
+        <a href="#about"      class="nav-link">About</a>
+        <a href="#projects"   class="nav-link">Work</a>
+        <a href="#skills"     class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Journey</a>
+        <a href="blog.html"   class="nav-link">Blog</a>
+        <a href="playground.html" class="nav-link">Playground</a>
+        <a href="#contact"    class="nav-link">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="nav-status" aria-live="polite">
+          <span class="status-dot status-dot--available"></span>
+          <span id="nav-status-text">Open to opportunities</span>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle dark mode"><i class="ph ph-moon"></i></button>
+        <a href="#contact" class="btn btn-primary btn-sm">Hire Me</a>
+        <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="nav-mobile" class="nav-mobile" aria-label="Mobile navigation">
+    <a href="#hero"       class="nav-link">Home</a>
+    <a href="#about"      class="nav-link">About</a>
+    <a href="#projects"   class="nav-link">Work</a>
+    <a href="#skills"     class="nav-link">Skills</a>
+    <a href="#experience" class="nav-link">Journey</a>
+    <a href="blog.html"   class="nav-link">Blog</a>
+    <a href="playground.html" class="nav-link">Playground</a>
+    <a href="#contact"    class="nav-link">Contact</a>
+    <div style="display:flex;gap:1rem;margin-top:1rem">
+      <button class="theme-toggle" aria-label="Toggle theme"><i class="ph ph-moon"></i></button>
+      <a href="#contact" class="btn btn-primary">Hire Me</a>
+    </div>
+  </nav>
+
+  <!-- ═══ MAIN ══════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- ── HERO ─────────────────────────────────────────── -->
+    <section id="hero" aria-label="Introduction">
+      <div class="hero-bg" aria-hidden="true">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-grid"></div>
+        <div class="hero-glow hero-glow--violet"></div>
+        <div class="hero-glow hero-glow--cyan"></div>
+        <div class="hero-glow hero-glow--indigo"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-inner">
+          <!-- Content -->
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="dot"></span>
+              <span id="hero-availability-badge">Available for Work</span>
+            </div>
+
+            <p class="hero-greeting">Hello, I'm</p>
+            <h1 class="hero-name gradient-animated" id="hero-name">Pandit Dhananjay</h1>
+
+            <div class="hero-title">
+              <span id="hero-typed" aria-live="polite">Software Developer</span><span class="typed-cursor" aria-hidden="true">|</span>
+            </div>
+
+            <p class="hero-tagline" id="hero-tagline">Building Ideas Into Digital Reality.</p>
+
+            <p class="hero-description" id="hero-description">
+              I design, build, and ship websites and web applications that are fast, accessible, and genuinely enjoyable to use — combining technical depth with a designer's attention to detail.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary btn-lg">
+                <i class="ph ph-paper-plane-tilt"></i> Let's Work Together
+              </a>
+              <a href="#orbital-section" class="btn btn-secondary btn-lg">
+                <i class="ph ph-planet"></i> Explore Universe
+              </a>
+              <a href="assets/documents/resume.pdf" class="btn btn-ghost btn-sm" id="hero-resume-btn" download>
+                <i class="ph ph-download-simple"></i> Resume
+              </a>
+            </div>
+
+            <div class="hero-social" aria-label="Social links" id="hero-social-links">
+              <a href="https://github.com/" class="hero-social-link" id="social-github" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo"></i></a>
+              <a href="https://linkedin.com/" class="hero-social-link" id="social-linkedin" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+              <a href="https://twitter.com/" class="hero-social-link" id="social-twitter" target="_blank" rel="noopener" aria-label="Twitter/X"><i class="ph ph-x-logo"></i></a>
+              <a href="mailto:contact@panditdhananjay.com.np" class="hero-social-link" id="social-email" aria-label="Email"><i class="ph ph-envelope"></i></a>
+            </div>
+          </div>
+
+          <!-- Visual -->
+          <div class="hero-visual" aria-hidden="true">
+            <div class="hero-profile-wrapper">
+              <div class="hero-profile-ring"></div>
+              <div class="hero-profile-ring-2"></div>
+              <div id="hero-profile-container">
+                <div class="hero-profile-placeholder">PD</div>
+              </div>
+            </div>
+
+            <div class="hero-float-card hero-float-card--1">
+              <span>⚡</span> <span style="color:var(--accent-primary)">Currently Building</span>
+            </div>
+            <div class="hero-float-card hero-float-card--2">
+              <span class="status-dot status-dot--available"></span>
+              <span style="color:#10b981">Open to work</span>
+            </div>
+            <div class="hero-float-card hero-float-card--3">
+              <span>🏔</span> <span>Nepal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-scroll-hint" aria-hidden="true">
+        <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+        <span>Scroll</span>
+      </div>
+    </section>
+
+    <!-- ── 3D ORBITAL UNIVERSE ─────────────────────── -->
+    <section id="orbital-section" class="section" aria-label="3D Portfolio Universe" style="background:var(--bg-secondary);overflow:hidden">
+      <div class="aurora-bg" aria-hidden="true">
+        <div class="aurora-blob aurora-blob--1"></div>
+        <div class="aurora-blob aurora-blob--2"></div>
+      </div>
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-label">Interactive Portfolio</span>
+          <h2 class="section-title">My Digital <span class="gradient-text">Universe</span></h2>
+          <p class="section-subtitle">Explore my portfolio, documents, certificates, and projects in an interactive 3D orbital space. Click any card to learn more.</p>
+        </div>
+      </div>
+
+      <!-- Full-width orbital canvas -->
+      <div id="orbital-universe" style="width:100%;position:relative;z-index:1"></div>
+
+      <div class="container" style="margin-top:var(--space-6)">
+        <p style="text-align:center;font-size:var(--text-xs);color:var(--text-muted)">
+          Use arrow keys or buttons to navigate · Click any card to explore · Space to pause
+        </p>
+      </div>
+    </section>
+
+    <!-- ── STATS ──────────────────────────────────── -->
+    <section aria-label="Quick stats" style="padding:var(--space-12) 0;border-top:1px solid var(--border-subtle);border-bottom:1px solid var(--border-subtle)">
+      <div class="container">
+        <div class="stats-grid stagger-children">
+          <div class="stat-card">
+            <div class="stat-number" data-count="10" data-suffix="+">10+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-count="15" data-suffix="+">15+</div>
+            <div class="stat-label">Technologies Used</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-count="100" data-suffix="%">100%</div>
+            <div class="stat-label">Commitment to Quality</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" data-count="1">1</div>
+            <div class="stat-label">Mission: Build Great Things</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ABOUT ──────────────────────────────────── -->
+    <section id="about" class="section">
+      <div class="aurora-bg" aria-hidden="true"><div class="aurora-blob aurora-blob--1"></div></div>
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-image-wrapper reveal-left">
+            <div class="about-image-dots" aria-hidden="true"></div>
+            <div id="about-profile-img" style="border-radius:var(--radius-xl);overflow:hidden;aspect-ratio:4/5">
+              <div class="about-image-placeholder">PD</div>
+            </div>
+            <div class="about-image-accent" aria-hidden="true"></div>
+          </div>
+          <div class="about-content reveal-right">
+            <div class="section-header">
+              <span class="section-label">Who I Am</span>
+              <h2 class="section-title">A developer with a <span class="gradient-text">designer's eye</span></h2>
+            </div>
+            <div class="about-text" id="about-text">
+              <p>I'm Pandit Dhananjay — a software developer and creative technologist from Nepal who loves building things that live on the internet.</p>
+              <p>I'm drawn to the intersection of technology, design, and human experience — where beautiful ideas meet solid engineering. When I'm not coding, I'm learning, experimenting, and sharing what I discover.</p>
+            </div>
+            <div class="about-philosophy reveal">
+              <p id="about-philosophy">"Technology becomes powerful when it solves real problems and creates meaningful experiences."</p>
+              <div class="about-philosophy-author">— My personal philosophy</div>
+            </div>
+            <div class="about-facts stagger-children">
+              <div class="about-fact"><div class="about-fact-icon">📍</div><div><div class="about-fact-label">Location</div><div class="about-fact-value" id="about-location">Nepal</div></div></div>
+              <div class="about-fact"><div class="about-fact-icon">🎯</div><div><div class="about-fact-label">Current Focus</div><div class="about-fact-value" id="about-focus">Full-Stack Development</div></div></div>
+              <div class="about-fact"><div class="about-fact-icon">🌐</div><div><div class="about-fact-label">Website</div><div class="about-fact-value"><a href="https://panditdhananjay.com.np" style="color:var(--accent-primary)">panditdhananjay.com.np</a></div></div></div>
+              <div class="about-fact"><div class="about-fact-icon">🟢</div><div><div class="about-fact-label">Status</div><div class="about-fact-value" id="about-status">Open to opportunities</div></div></div>
+            </div>
+            <div class="hero-actions mt-6">
+              <a href="about.html" class="btn btn-primary">More About Me</a>
+              <a href="#contact"   class="btn btn-secondary">Let's Connect</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SKILLS ─────────────────────────────────── -->
+    <section id="skills" class="section">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-label">What I Know</span>
+          <h2 class="section-title">Skills &amp; <span class="gradient-text">Technology</span></h2>
+          <p class="section-subtitle">The technologies, tools, and approaches I work with daily.</p>
+        </div>
+        <div id="skills-tabs" class="skills-tabs" role="tablist"></div>
+        <div id="skills-container" class="skills-grid stagger-children" role="list"></div>
+      </div>
+    </section>
+
+    <!-- ── FEATURED PROJECTS ──────────────────────── -->
+    <section id="projects" class="section section--lg">
+      <div class="aurora-bg" aria-hidden="true"><div class="aurora-blob aurora-blob--2"></div></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">My Work</span>
+          <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+          <p class="section-subtitle">A selection of projects I've built — each one a problem worth solving.</p>
+        </div>
+        <div id="featured-projects"></div>
+        <div style="text-align:center;margin-top:var(--space-12)" class="reveal">
+          <a href="projects.html" class="btn btn-secondary btn-lg"><i class="ph ph-squares-four"></i> View All Projects</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SERVICES ───────────────────────────────── -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-label">What I Offer</span>
+          <h2 class="section-title">Services I <span class="gradient-text">Provide</span></h2>
+        </div>
+        <div id="services-container" class="services-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── PROCESS ────────────────────────────────── -->
+    <section id="process" class="section">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-label">How I Work</span>
+          <h2 class="section-title">My <span class="gradient-text">Process</span></h2>
+        </div>
+        <div class="process-steps stagger-children">
+          <div class="process-step"><div class="process-step-num">01</div><div class="process-step-icon">🔍</div><h3 class="process-step-title">Discover</h3><p class="process-step-desc">Understand goals, users, and problems before writing any code.</p></div>
+          <div class="process-step"><div class="process-step-num">02</div><div class="process-step-icon">🗺</div><h3 class="process-step-title">Plan</h3><p class="process-step-desc">Develop strategy, structure, and technical requirements.</p></div>
+          <div class="process-step"><div class="process-step-num">03</div><div class="process-step-icon">🎨</div><h3 class="process-step-title">Design</h3><p class="process-step-desc">Create visual direction, layout, and user experience.</p></div>
+          <div class="process-step"><div class="process-step-num">04</div><div class="process-step-icon">⚙️</div><h3 class="process-step-title">Develop</h3><p class="process-step-desc">Build with clean, well-structured, performant code.</p></div>
+          <div class="process-step"><div class="process-step-num">05</div><div class="process-step-icon">🧪</div><h3 class="process-step-title">Test</h3><p class="process-step-desc">Test functionality, responsiveness, and accessibility.</p></div>
+          <div class="process-step"><div class="process-step-num">06</div><div class="process-step-icon">🚀</div><h3 class="process-step-title">Launch &amp; Improve</h3><p class="process-step-desc">Deploy, collect feedback, and iterate continuously.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── EXPERIENCE / EDUCATION ─────────────────── -->
+    <section id="experience" class="section">
+      <div class="aurora-bg" aria-hidden="true"><div class="aurora-blob aurora-blob--3"></div></div>
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">My Journey</span>
+          <h2 class="section-title">Experience &amp; <span class="gradient-text">Education</span></h2>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-12)" id="timeline-grid">
+          <div>
+            <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-8);color:var(--text-secondary)">Work Experience</h3>
+            <div class="timeline" id="experience-timeline"></div>
+          </div>
+          <div>
+            <h3 style="font-size:var(--text-xl);margin-bottom:var(--space-8);color:var(--text-secondary)">Education</h3>
+            <div class="timeline" id="education-timeline"></div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:var(--space-12)" class="reveal">
+          <a href="resume.html" class="btn btn-secondary btn-lg"><i class="ph ph-file-text"></i> Full Resume</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ───────────────────────────── -->
+    <section id="testimonials" class="section">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-label">Kind Words</span>
+          <h2 class="section-title">What People <span class="gradient-text">Say</span></h2>
+        </div>
+        <div class="testimonials-carousel reveal" role="region" aria-label="Testimonials carousel">
+          <div id="testimonials-track" class="testimonials-track" aria-live="polite"></div>
+          <div class="carousel-nav" role="group" aria-label="Carousel controls">
+            <button class="carousel-btn" id="carousel-prev" aria-label="Previous"><i class="ph ph-arrow-left"></i></button>
+            <div class="carousel-dots" id="carousel-dots" role="group"></div>
+            <button class="carousel-btn" id="carousel-next" aria-label="Next"><i class="ph ph-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── BLOG PREVIEW ───────────────────────────── -->
+    <section id="blog" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Writing &amp; Thinking</span>
+          <h2 class="section-title">Recent <span class="gradient-text">Articles</span></h2>
+        </div>
+        <div id="blog-preview" class="blog-grid"></div>
+        <div style="text-align:center;margin-top:var(--space-10)" class="reveal">
+          <a href="blog.html" class="btn btn-secondary btn-lg">Read All Articles</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── TERMINAL ───────────────────────────────── -->
+    <section id="terminal-section" class="section">
+      <div class="container container--narrow">
+        <div class="section-header section-header--center reveal">
+          <span class="section-label">Something Fun</span>
+          <h2 class="section-title">Interactive <span class="gradient-text">Terminal</span></h2>
+          <p class="section-subtitle">Type <code style="color:var(--accent-primary)">help</code> to explore.</p>
+        </div>
+        <div class="terminal-window reveal" role="region" aria-label="Interactive terminal">
+          <div class="terminal-bar" aria-hidden="true">
+            <div class="terminal-dots">
+              <div class="terminal-dot terminal-dot--red"></div>
+              <div class="terminal-dot terminal-dot--yellow"></div>
+              <div class="terminal-dot terminal-dot--green"></div>
+            </div>
+            <span class="terminal-title">visitor@panditdhananjay:~</span>
+          </div>
+          <div class="terminal-body" id="terminal-output" aria-live="polite"></div>
+          <form class="terminal-input-row" id="terminal-form">
+            <span class="terminal-input-prompt" aria-hidden="true">visitor@panditdhananjay:~ $</span>
+            <label for="terminal-input" class="sr-only">Terminal input</label>
+            <input class="terminal-input" id="terminal-input" type="text" placeholder="type a command…" autocomplete="off" spellcheck="false">
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ───────────────────────────────────── -->
+    <section id="faq" class="section">
+      <div class="container container--narrow">
+        <div class="section-header section-header--center reveal">
+          <span class="section-label">Common Questions</span>
+          <h2 class="section-title">Frequently <span class="gradient-text">Asked</span></h2>
+        </div>
+        <div id="faq-container" class="faq-list"></div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT ────────────────────────────────── -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header section-header--center reveal">
+          <span class="section-label">Get in Touch</span>
+          <h2 class="section-title">Have an Idea? <span class="gradient-text">Let's Make It Happen.</span></h2>
+          <p class="section-subtitle">Whether it's a project, a collaboration, or just a hello — I'd love to hear from you.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-info reveal-left">
+            <h3 style="font-size:var(--text-2xl);margin-bottom:var(--space-4)">Let's work together</h3>
+            <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:var(--space-6)">I'm available for freelance projects, full-time roles, and collaborations. If you have an interesting problem to solve, I'd genuinely love to talk about it.</p>
+            <div class="contact-method">
+              <div class="contact-method-icon">✉️</div>
+              <div><div class="contact-method-label">Email</div><a href="mailto:contact@panditdhananjay.com.np" class="contact-method-value">contact@panditdhananjay.com.np</a></div>
+            </div>
+            <div class="contact-method">
+              <div class="contact-method-icon">📍</div>
+              <div><div class="contact-method-label">Location</div><div class="contact-method-value">Nepal</div></div>
+            </div>
+            <div class="contact-method">
+              <div class="contact-method-icon">🌐</div>
+              <div><div class="contact-method-label">Website</div><div class="contact-method-value"><a href="https://panditdhananjay.com.np" style="color:var(--accent-primary)">panditdhananjay.com.np</a></div></div>
+            </div>
+            <div class="hero-social" aria-label="Social links">
+              <a href="https://github.com/" class="hero-social-link" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo"></i></a>
+              <a href="https://linkedin.com/" class="hero-social-link" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+              <a href="https://twitter.com/" class="hero-social-link" target="_blank" rel="noopener" aria-label="Twitter"><i class="ph ph-x-logo"></i></a>
+            </div>
+          </div>
+          <div class="reveal-right">
+            <form id="contact-form" class="contact-form" novalidate data-site-email="contact@panditdhananjay.com.np">
+              <div class="form-row">
+                <div class="form-group"><label class="form-label" for="cf-name">Name <span>*</span></label><input class="form-control" id="cf-name" name="name" type="text" placeholder="Pandit Dhananjay" required autocomplete="name"><span class="form-error" role="alert"></span></div>
+                <div class="form-group"><label class="form-label" for="cf-email">Email <span>*</span></label><input class="form-control" id="cf-email" name="email" type="email" placeholder="you@email.com" required autocomplete="email"><span class="form-error" role="alert"></span></div>
+              </div>
+              <div class="form-group"><label class="form-label" for="cf-project">Project Type</label><select class="form-control" id="cf-project" name="project"><option value="">Select…</option><option value="website">Website Development</option><option value="webapp">Web Application</option><option value="design">UI/UX Design</option><option value="consultation">Consultation</option><option value="collaboration">Collaboration</option><option value="other">Other</option></select></div>
+              <div class="form-group"><label class="form-label" for="cf-subject">Subject <span>*</span></label><input class="form-control" id="cf-subject" name="subject" type="text" placeholder="What's this about?" required><span class="form-error" role="alert"></span></div>
+              <div class="form-group"><label class="form-label" for="cf-message">Message <span>*</span></label><textarea class="form-control" id="cf-message" name="message" placeholder="Tell me about your project or idea…" required minlength="20" rows="5"></textarea><span class="form-error" role="alert"></span></div>
+              <button type="submit" class="btn btn-primary btn-lg w-full"><i class="ph ph-paper-plane-tilt"></i> Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ═══ FOOTER ════════════════════════════════════════════ -->
+  <footer id="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo"><div class="nav-logo-mark">PD</div><span class="nav-logo-text">Pandit Dhananjay</span></a>
+          <p class="footer-desc">Software developer and creative technologist from Nepal. Building digital experiences that matter.</p>
+          <div class="footer-social" aria-label="Social links">
+            <a href="https://github.com/" class="footer-social-link" target="_blank" rel="noopener" aria-label="GitHub"><i class="ph ph-github-logo"></i></a>
+            <a href="https://linkedin.com/" class="footer-social-link" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="https://twitter.com/" class="footer-social-link" target="_blank" rel="noopener" aria-label="Twitter"><i class="ph ph-x-logo"></i></a>
+            <a href="mailto:contact@panditdhananjay.com.np" class="footer-social-link" aria-label="Email"><i class="ph ph-envelope"></i></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Navigate</h4>
+          <ul class="footer-links">
+            <li><a href="#about"      class="footer-link">About</a></li>
+            <li><a href="#projects"   class="footer-link">Projects</a></li>
+            <li><a href="#skills"     class="footer-link">Skills</a></li>
+            <li><a href="#experience" class="footer-link">Experience</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Pages</h4>
+          <ul class="footer-links">
+            <li><a href="blog.html"       class="footer-link">Blog</a></li>
+            <li><a href="playground.html" class="footer-link">Playground</a></li>
+            <li><a href="resume.html"     class="footer-link">Resume</a></li>
+            <li><a href="contact.html"    class="footer-link">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-col-title">Work With Me</h4>
+          <ul class="footer-links">
+            <li><a href="#contact" class="footer-link">Hire Me</a></li>
+            <li><a href="#contact" class="footer-link">Freelance Project</a></li>
+            <li><a href="assets/documents/resume.pdf" class="footer-link" download>Download CV</a></li>
+            <li><a href="admin/" class="footer-link" style="opacity:.4;font-size:var(--text-xs)">Admin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy">© <span class="copyright-year"></span> Pandit Dhananjay. All rights reserved.</p>
+        <p class="footer-motto">Designed with curiosity. Built with creativity. Powered by coffee and code.</p>
+        <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="btn btn-ghost btn-sm" aria-label="Back to top">↑ Top</button>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" aria-label="Back to top"><i class="ph ph-arrow-up"></i></button>
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- AI Assistant -->
+  <div id="ai-assistant">
+    <div id="ai-panel" class="ai-panel" role="dialog" aria-label="Ask about Pandit Dhananjay" aria-modal="true">
+      <div class="ai-header"><div class="ai-title"><i class="ph ph-sparkle"></i> Ask About Me</div><button class="ai-close" id="ai-close" aria-label="Close"><i class="ph ph-x"></i></button></div>
+      <div class="ai-messages" id="ai-messages" aria-live="polite"></div>
+      <div class="ai-suggestions">
+        <button class="ai-suggestion">What skills do you have?</button>
+        <button class="ai-suggestion">Are you available for projects?</button>
+        <button class="ai-suggestion">What projects have you built?</button>
+      </div>
+      <form class="ai-input-row" id="ai-form">
+        <label for="ai-input" class="sr-only">Ask a question</label>
+        <input class="ai-input" id="ai-input" type="text" placeholder="Ask a question…" autocomplete="off">
+        <button type="submit" class="ai-send" aria-label="Send"><i class="ph ph-paper-plane-tilt"></i></button>
+      </form>
+    </div>
+    <button class="ai-toggle" id="ai-toggle" aria-label="Open assistant" aria-expanded="false"><i class="ph ph-sparkle"></i></button>
+  </div>
+
+  <!-- Command Palette -->
+  <div id="command-palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="command-box">
+      <div class="command-search"><i class="ph ph-magnifying-glass command-search-icon"></i><label for="command-input" class="sr-only">Search commands</label><input class="command-input" id="command-input" type="text" placeholder="Search or jump to…" autocomplete="off"><span class="command-hint">ESC to close</span></div>
+      <div class="command-results" id="command-results" role="listbox"></div>
+      <div class="command-footer"><span class="command-footer-hint"><kbd class="command-kbd">↑↓</kbd> Navigate</span><span class="command-footer-hint"><kbd class="command-kbd">↵</kbd> Select</span><span class="command-footer-hint" style="margin-left:auto"><kbd class="command-kbd">⌘K</kbd></span></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data/config.js"></script>
+  <script src="data/skills.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="data/experience.js"></script>
+  <script src="data/testimonials.js"></script>
+  <script src="data/blog-posts.js"></script>
+  <script src="js/utilities.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/orbital.js"></script>
+  <script src="js/home-builder.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/blog.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/command-palette.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
