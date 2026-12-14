@@ -1,19 +1,7 @@
 User-agent: *
 Allow: /
 
-# Private backend directories (PHP — not served by GitHub Pages, excluded from deployment)
-Disallow: /admin/
-Disallow: /api/
-Disallow: /includes/
-Disallow: /database/
-
-# Private uploaded documents
-Disallow: /uploads/documents/
-
-# Allow static assets explicitly
-Allow: /css/
-Allow: /js/
-Allow: /assets/
-Allow: /data/
+Disallow: /assets/documents/
+Allow: /assets/documents/resume.pdf
 
 Sitemap: https://panditdhananjay.com.np/sitemap.xml
