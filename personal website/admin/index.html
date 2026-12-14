@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Pandit Dhananjay</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230a192f'/><text y='.88em' font-size='58' x='10' fill='white' font-weight='900' font-family='sans-serif'>PD</text></svg>">
+</head>
+<body>
+
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="login-logo-mark">PD</div>
+      <div class="login-logo-text">
+        <h1>Pandit Dhananjay</h1>
+        <p>Portfolio Admin</p>
+      </div>
+    </div>
+
+    <h2 class="login-title">Sign in</h2>
+    <p class="login-subtitle">Administrator access only.</p>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="login-email">Email address</label>
+        <input type="email" id="login-email" class="form-input"
+               placeholder="admin@example.com" required autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input type="password" id="login-password" class="form-input"
+               placeholder="••••••••" required autocomplete="current-password">
+      </div>
+
+      <p id="login-error" class="error-msg"></p>
+
+      <button type="submit" class="btn btn-primary btn-block" id="login-btn">
+        Sign in
+      </button>
+    </form>
+
+    <p style="margin-top:1.25rem;font-size:0.8rem;text-align:center;color:var(--text-muted);">
+      <a href="../" style="color:var(--teal);">← Back to portfolio</a>
+    </p>
+
+    <div class="alert alert-info" style="margin-top:1.25rem;">
+      <strong>Setup required:</strong> Copy <code>admin/js/config.example.js</code>
+      to <code>admin/js/config.js</code> and add your Supabase credentials.
+      See <code>docs/ADMIN_SETUP.md</code> for the full setup guide.
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<!-- Config (copy config.example.js → config.js with your credentials) -->
+<script src="js/config.js" onerror="console.warn('admin/js/config.js not found — copy config.example.js')"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/auth.js"></script>
+<script>
+'use strict';
+
+// Redirect if already logged in as admin
+(async () => {
+  try {
+    const admin = await Auth.isAdmin();
+    if (admin) window.location.href = 'dashboard.html';
+  } catch {}
+})();
+
+const form     = document.getElementById('login-form');
+const errorEl  = document.getElementById('login-error');
+const loginBtn = document.getElementById('login-btn');
+
+let toastTimer;
+function showToast(msg, type = 'info') {
+  const t = document.getElementById('toast');
+  clearTimeout(toastTimer);
+  t.className = `toast ${type}`;
+  t.textContent = msg;
+  t.classList.add('show');
+  toastTimer = setTimeout(() => t.classList.remove('show'), 5000);
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  errorEl.classList.remove('show');
+  loginBtn.disabled = true;
+  loginBtn.innerHTML = '<span class="spinner"></span> Signing in…';
+
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+
+  if (!email || !password) {
+    errorEl.textContent = 'Please enter your email and password.';
+    errorEl.classList.add('show');
+    loginBtn.disabled = false;
+    loginBtn.textContent = 'Sign in';
+    return;
+  }
+
+  try {
+    const { user, error } = await Auth.signIn(email, password);
+    if (error) {
+      errorEl.textContent = error;
+      errorEl.classList.add('show');
+    } else if (user) {
+      showToast('Signed in successfully.', 'success');
+      setTimeout(() => window.location.href = 'dashboard.html', 600);
+    }
+  } catch (err) {
+    errorEl.textContent = 'Sign-in failed: ' + err.message;
+    errorEl.classList.add('show');
+  } finally {
+    loginBtn.disabled = false;
+    loginBtn.textContent = 'Sign in';
+  }
+});
+</script>
+</body>
+</html>

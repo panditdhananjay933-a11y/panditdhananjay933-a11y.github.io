@@ -1,0 +1,15 @@
+# Supabase credentials — NEVER commit real keys
+personal website/admin/js/config.js
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Build artifacts
+_site/
+node_modules/
+*.log

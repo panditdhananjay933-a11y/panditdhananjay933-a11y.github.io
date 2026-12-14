@@ -1,0 +1,77 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build deployment artifact
+        run: |
+          mkdir -p _site
+
+          # Copy website source from "personal website/" to site root
+          rsync -av --exclude='.git' "personal website/" _site/
+
+          # Preserve custom domain
+          cp CNAME _site/CNAME
+
+          # Prevent Jekyll processing (required for folders starting with _ or .)
+          touch _site/.nojekyll
+
+          # Remove admin/js/config.js if present — credentials must not be deployed
+          # via CI. The file is in .gitignore so it should never reach here,
+          # but this is a safety net.
+          rm -f _site/admin/js/config.js
+
+          # Verify required public files exist
+          echo "=== Deployment artifact verification ==="
+          for f in index.html robots.txt sitemap.xml 404.html; do
+            if [ -f "_site/$f" ]; then
+              echo "  OK    $f"
+            else
+              echo "  MISSING  $f"
+            fi
+          done
+
+          for d in css js assets admin; do
+            if [ -d "_site/$d" ]; then
+              echo "  OK    $d/"
+            else
+              echo "  MISSING  $d/"
+            fi
+          done
+
+          echo "=== Site root ==="
+          ls -la _site/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
