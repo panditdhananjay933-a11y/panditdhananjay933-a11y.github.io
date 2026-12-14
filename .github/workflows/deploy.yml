@@ -38,8 +38,7 @@ jobs:
             --exclude='node_modules' \
             . _site/
 
-          # Safety: strip any accidentally committed Supabase credentials
-          rm -f _site/admin/js/config.js
+          # Note: config.js contains only the public anon key (safe to serve)
 
           # Ensure CNAME is present so GitHub Pages keeps the custom domain
           echo "panditdhananjay.com.np" > _site/CNAME
