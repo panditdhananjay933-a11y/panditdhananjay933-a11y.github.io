@@ -25,38 +25,36 @@ jobs:
         run: |
           mkdir -p _site
 
-          # Copy website source from "personal website/" to site root
-          rsync -av --exclude='.git' "personal website/" _site/
+          # Site files are at repository root — copy everything except
+          # source/tooling directories that shouldn't be served publicly.
+          rsync -av \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='personal website' \
+            --exclude='supabase' \
+            --exclude='docs' \
+            --exclude='.env.example' \
+            --exclude='_site' \
+            --exclude='node_modules' \
+            . _site/
 
-          # Preserve custom domain
-          cp CNAME _site/CNAME
-
-          # Prevent Jekyll processing (required for folders starting with _ or .)
-          touch _site/.nojekyll
-
-          # Remove admin/js/config.js if present — credentials must not be deployed
-          # via CI. The file is in .gitignore so it should never reach here,
-          # but this is a safety net.
+          # Safety: strip any accidentally committed Supabase credentials
           rm -f _site/admin/js/config.js
 
-          # Verify required public files exist
+          # Ensure CNAME is present so GitHub Pages keeps the custom domain
+          echo "panditdhananjay.com.np" > _site/CNAME
+
+          # Ensure .nojekyll is present
+          touch _site/.nojekyll
+
+          # Verify required files
           echo "=== Deployment artifact verification ==="
-          for f in index.html robots.txt sitemap.xml 404.html; do
-            if [ -f "_site/$f" ]; then
-              echo "  OK    $f"
-            else
-              echo "  MISSING  $f"
-            fi
+          for f in index.html robots.txt sitemap.xml 404.html CNAME; do
+            [ -f "_site/$f" ] && echo "  OK    $f" || echo "  MISSING  $f"
           done
-
           for d in css js assets admin; do
-            if [ -d "_site/$d" ]; then
-              echo "  OK    $d/"
-            else
-              echo "  MISSING  $d/"
-            fi
+            [ -d "_site/$d" ] && echo "  OK    $d/" || echo "  MISSING  $d/"
           done
-
           echo "=== Site root ==="
           ls -la _site/
 
