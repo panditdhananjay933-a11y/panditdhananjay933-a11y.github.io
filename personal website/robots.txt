@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-
-Disallow: /assets/documents/
-Allow: /assets/documents/resume.pdf
-
-Sitemap: https://panditdhananjay.com.np/sitemap.xml
