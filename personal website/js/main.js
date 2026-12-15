@@ -149,34 +149,59 @@ function initReveal() {
    HEAD request — hide buttons if file returns 404
 ---------------------------------------------------------------- */
 function checkCvAvailability() {
-  const cvUrl = 'assets/documents/resume.pdf';
-  const cvButtons = [
-    document.getElementById('nav-cv-btn'),
-    document.getElementById('mobile-cv-btn'),
-    document.getElementById('hero-cv-btn'),
-    document.querySelector('#cv-card'),
-  ].filter(Boolean);
+  // CV availability is now handled by portfolio-data.js which reads from Supabase.
+  // Hide all CV buttons by default; portfolio-data.js will show them if a CV exists.
+  const SUPABASE_URL = 'https://crjtovwkqttpycnbuxvs.supabase.co';
+  const ANON_KEY     = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNyanRvdndrcXR0cHljbmJ1eHZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODQzOTksImV4cCI6MjExMjg2MDM5OX0.cBOvrL7RyTe2ogBRuR2f-IFtpvbexwpPl3-PPTNNbDg';
 
-  if (!cvButtons.length) return;
+  const cvBtnIds = ['nav-cv-btn', 'mobile-cv-btn', 'hero-cv-btn'];
+  const allCvEls = cvBtnIds.map(id => document.getElementById(id)).filter(Boolean);
+  const cvCard   = document.getElementById('cv-card');
 
-  fetch(cvUrl, { method: 'HEAD', cache: 'no-cache' })
-    .then(res => {
-      if (!res.ok) {
-        // CV not uploaded yet — disable download buttons
-        cvButtons.forEach(btn => {
-          btn.setAttribute('aria-disabled', 'true');
-          btn.style.opacity = '0.45';
-          btn.style.pointerEvents = 'none';
-          if (btn.id === 'cv-card') {
-            const desc = btn.querySelector('.document-desc');
-            if (desc) desc.textContent = 'CV not yet uploaded — check back soon';
-          }
-        });
+  allCvEls.forEach(el => {
+    el.style.opacity = '0.4';
+    el.style.pointerEvents = 'none';
+    el.setAttribute('aria-disabled', 'true');
+  });
+
+  fetch(`${SUPABASE_URL}/rest/v1/documents?type=eq.cv&select=file_url,file_name&limit=1`, {
+    headers: { 'apikey': ANON_KEY, 'Authorization': `Bearer ${ANON_KEY}` }
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data && data.length > 0 && data[0].file_url) {
+      const url  = data[0].file_url;
+      const name = data[0].file_name || 'resume.pdf';
+      allCvEls.forEach(el => {
+        el.href = url;
+        el.setAttribute('download', name);
+        el.style.opacity = '';
+        el.style.pointerEvents = '';
+        el.removeAttribute('aria-disabled');
+      });
+      if (cvCard) {
+        cvCard.style.opacity = '';
+        cvCard.style.pointerEvents = '';
+        cvCard.style.cursor = 'pointer';
+        cvCard.classList.remove('disabled');
+        const desc = cvCard.querySelector('.document-desc');
+        if (desc) desc.textContent = 'Latest CV — click to download';
+        cvCard.addEventListener('click', () => window.open(url, '_blank'));
       }
-    })
-    .catch(() => {
-      // Network error or cross-origin — do nothing, leave buttons active
+    } else {
+      if (cvCard) {
+        const desc = cvCard.querySelector('.document-desc');
+        if (desc) desc.textContent = 'CV not yet uploaded — check back soon';
+      }
+    }
+  })
+  .catch(() => {
+    allCvEls.forEach(el => {
+      el.style.opacity = '';
+      el.style.pointerEvents = '';
+      el.removeAttribute('aria-disabled');
     });
+  });
 }
 
 /* ----------------------------------------------------------------

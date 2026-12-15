@@ -1,39 +1,36 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CV / Resume — Portfolio Admin</title>
-  <meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Portfolio Admin</title><meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230a192f'/><text y='.88em' font-size='58' x='10' fill='white' font-weight='900' font-family='sans-serif'>PD</text></svg>">
 </head>
 <body>
 <div class="admin-layout">
   <aside class="admin-sidebar" id="admin-sidebar">
-    <div class="view-site-bar"><a href="../" target="_blank" rel="noopener">← View portfolio</a></div>
+    <div class="view-site-bar"><a href="../" target="_blank">← View live site</a></div>
     <div class="sidebar-logo"><div class="sidebar-logo-mark">PD</div><div><div class="sidebar-logo-name">Pandit Dhananjay</div><div class="sidebar-logo-role">Portfolio Admin</div></div></div>
     <nav class="sidebar-nav">
-      <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+      <a href="dashboard.html" class="sidebar-link">🏠 Dashboard</a>
       <div class="sidebar-section-label">Content</div>
-      <a href="profile.html" class="sidebar-link">Profile</a>
-      <a href="cv.html" class="sidebar-link active">CV / Resume</a>
-      <a href="projects.html" class="sidebar-link">Projects</a>
-      <a href="research.html" class="sidebar-link">Research</a>
-      <a href="skills.html" class="sidebar-link">Skills</a>
-      <a href="education.html" class="sidebar-link">Education</a>
-      <a href="documents.html" class="sidebar-link">Documents</a>
+      <a href="profile.html"   class="sidebar-link">👤 Profile &amp; Photo</a>
+      <a href="cv.html"        class="sidebar-link active">📄 CV / Resume</a>
+      <a href="projects.html"  class="sidebar-link">📋 Projects</a>
+      <a href="research.html"  class="sidebar-link">📚 Research</a>
+      <a href="skills.html"    class="sidebar-link">⚡ Skills</a>
+      <a href="education.html" class="sidebar-link">🎓 Education</a>
+      <a href="documents.html" class="sidebar-link">📁 Documents</a>
     </nav>
-    <div class="sidebar-footer"><button class="btn btn-secondary w-full" id="logout-btn">Sign Out</button></div>
+    <div class="sidebar-footer"><div style="padding:0 1.5rem 1rem;"><button class="btn btn-secondary w-full" id="logout-btn">Sign Out</button></div></div>
   </aside>
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
 
   <div class="admin-main">
     <div class="admin-topbar">
-      <div style="display:flex;align-items:center;gap:0.75rem;">
-        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
+      <div style="display:flex;align-items:center;gap:.75rem;">
+        <button class="sidebar-toggle" id="sidebar-toggle">
           <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <span class="admin-topbar-title">CV / Resume</span>
@@ -43,34 +40,39 @@
     <div class="admin-content">
       <div class="page-header">
         <h2>CV / Resume</h2>
-        <p>Upload your latest CV. The public Download CV button updates automatically when a file is present.</p>
+        <p>Upload your CV as PDF. The Download CV button on your live site activates automatically.</p>
       </div>
 
+      <!-- Current CV status -->
       <div class="card">
         <div class="card-title">Current CV</div>
-        <div id="cv-current-info" style="font-size:0.875rem;color:var(--text-muted);margin-bottom:1rem;">
-          <span class="badge badge-amber">Not uploaded</span> — No CV file found in storage.
+        <div id="cv-status" style="font-size:.875rem;margin-bottom:1rem;">
+          <span class="spinner-dark"></span> Checking…
         </div>
 
         <div class="alert alert-info" style="margin-bottom:1.25rem;">
-          Uploading a new file replaces the existing one. The public URL stays the same, so the Download CV button always points to the latest version.
+          After uploading, the <strong>Download CV</strong> button on <a href="https://panditdhananjay.com.np" target="_blank">your portfolio</a> will activate immediately.
         </div>
 
+        <!-- Drop zone -->
         <div class="file-drop" id="cv-drop">
-          <div class="file-drop-icon">
-            <svg width="36" height="36" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          </div>
-          <div class="file-drop-text"><strong>Click to upload</strong> or drag your CV here</div>
-          <div class="file-drop-accept">PDF only — maximum 15 MB</div>
+          <div style="font-size:2.5rem;margin-bottom:.5rem;">📄</div>
+          <div class="file-drop-text"><strong>Click to select CV</strong> or drag PDF here</div>
+          <div class="file-drop-accept">PDF only — maximum 10 MB</div>
         </div>
-        <input type="file" id="cv-file-input" accept="application/pdf" class="hidden-file-input">
+        <input type="file" id="cv-input" accept="application/pdf" class="hidden-file-input">
 
-        <div id="cv-selected" class="text-muted mt-1" style="font-size:0.8rem;"></div>
-        <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
-          <button class="btn btn-primary" id="cv-upload-btn" disabled>Upload CV</button>
-          <button class="btn btn-danger" id="cv-delete-btn">Delete Current CV</button>
+        <div id="cv-selected" style="font-size:.8rem;color:#64748b;margin-top:.5rem;"></div>
+
+        <div style="margin-top:1rem;display:flex;gap:.75rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="cv-upload-btn" disabled>
+            <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            Upload CV
+          </button>
+          <button class="btn btn-danger" id="cv-delete-btn" style="display:none;">Remove CV</button>
         </div>
-        <div id="cv-progress" style="margin-top:0.75rem;display:none;">
+
+        <div id="cv-progress" style="display:none;margin-top:.75rem;font-size:.875rem;color:#0ea5e9;">
           <span class="spinner-dark"></span> Uploading…
         </div>
       </div>
@@ -80,69 +82,157 @@
 <div id="toast" class="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/config.js" onerror="console.warn('config.js not found')"></script>
-<script src="js/supabase-client.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/admin.js"></script>
 <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const drop     = document.getElementById('cv-drop');
-  const input    = document.getElementById('cv-file-input');
-  const selectedEl = document.getElementById('cv-selected');
-  const uploadBtn  = document.getElementById('cv-upload-btn');
-  const deleteBtn  = document.getElementById('cv-delete-btn');
-  const progress   = document.getElementById('cv-progress');
+const SUPABASE_URL      = 'https://crjtovwkqttpycnbuxvs.supabase.co';
+const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNyanRvdndrcXR0cHljbmJ1eHZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODQzOTksImV4cCI6MjExMjg2MDM5OX0.cBOvrL7RyTe2ogBRuR2f-IFtpvbexwpPl3-PPTNNbDg';
 
-  let selectedFile = null;
+let _sb = null;
+function sb() {
+  if (!_sb) _sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  return _sb;
+}
 
-  drop?.addEventListener('click', () => input?.click());
-  drop?.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag-over'); });
-  drop?.addEventListener('dragleave', () => drop.classList.remove('drag-over'));
-  drop?.addEventListener('drop', e => {
-    e.preventDefault();
-    drop.classList.remove('drag-over');
-    if (e.dataTransfer.files[0]) selectFile(e.dataTransfer.files[0]);
-  });
-  input?.addEventListener('change', () => {
-    if (input.files[0]) selectFile(input.files[0]);
-  });
+let selectedFile = null;
 
-  function selectFile(file) {
-    selectedFile = file;
-    if (selectedEl) selectedEl.textContent = file.name + ' — ' + (file.size/1024/1024).toFixed(2) + ' MB';
-    if (uploadBtn) uploadBtn.disabled = false;
+// Toast
+let _tt;
+function showToast(msg, type='info') {
+  const t = document.getElementById('toast');
+  clearTimeout(_tt); t.className='toast '+type; t.textContent=msg; t.classList.add('show');
+  _tt = setTimeout(()=>t.classList.remove('show'), 4500);
+}
+
+// Auth guard
+window.addEventListener('load', async () => {
+  const { data } = await sb().auth.getSession();
+  if (!data.session) { window.location.href = 'index.html'; return; }
+  loadCurrentCv();
+});
+
+// Sidebar + logout
+document.getElementById('sidebar-toggle')?.addEventListener('click', () => {
+  document.getElementById('admin-sidebar')?.classList.toggle('open');
+  document.getElementById('sidebar-overlay')?.classList.toggle('show');
+});
+document.getElementById('sidebar-overlay')?.addEventListener('click', () => {
+  document.getElementById('admin-sidebar')?.classList.remove('open');
+  document.getElementById('sidebar-overlay')?.classList.remove('show');
+});
+document.getElementById('logout-btn')?.addEventListener('click', async () => {
+  await sb().auth.signOut(); window.location.href = 'index.html';
+});
+
+// Load current CV
+async function loadCurrentCv() {
+  const { data } = await sb().from('documents').select('*').eq('type','cv').maybeSingle();
+  const statusEl = document.getElementById('cv-status');
+  const deleteBtn = document.getElementById('cv-delete-btn');
+
+  if (data && data.file_url) {
+    statusEl.innerHTML = `
+      <span class="badge badge-green">✅ CV uploaded</span> &nbsp;
+      <strong>${data.file_name || 'resume.pdf'}</strong> &nbsp;
+      <a href="${data.file_url}" target="_blank" style="color:#0ea5e9;">Preview</a>
+      <br><small style="color:#64748b;margin-top:.3rem;display:block;">
+        Last updated: ${new Date(data.updated_at || data.created_at).toLocaleDateString('en-US', {year:'numeric',month:'long',day:'numeric'})}
+      </small>`;
+    deleteBtn.style.display = 'inline-flex';
+  } else {
+    statusEl.innerHTML = '<span class="badge badge-amber">⬜ No CV uploaded yet</span> — Upload one below to activate the Download CV button.';
+    deleteBtn.style.display = 'none';
+  }
+}
+
+// File drop
+const drop  = document.getElementById('cv-drop');
+const input = document.getElementById('cv-input');
+drop.addEventListener('click', () => input.click());
+drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('drag-over'); });
+drop.addEventListener('dragleave', () => drop.classList.remove('drag-over'));
+drop.addEventListener('drop', e => {
+  e.preventDefault(); drop.classList.remove('drag-over');
+  if (e.dataTransfer.files[0]) selectFile(e.dataTransfer.files[0]);
+});
+input.addEventListener('change', () => { if (input.files[0]) selectFile(input.files[0]); });
+
+function selectFile(f) {
+  if (f.type !== 'application/pdf') { showToast('Please select a PDF file.', 'error'); return; }
+  if (f.size > 10 * 1024 * 1024) { showToast('File must be under 10 MB.', 'error'); return; }
+  selectedFile = f;
+  document.getElementById('cv-selected').textContent =
+    '✅ Selected: ' + f.name + ' (' + (f.size/1024/1024).toFixed(2) + ' MB)';
+  document.getElementById('cv-upload-btn').disabled = false;
+}
+
+// Upload CV
+document.getElementById('cv-upload-btn').addEventListener('click', async () => {
+  if (!selectedFile) return;
+
+  const uploadBtn = document.getElementById('cv-upload-btn');
+  const progress  = document.getElementById('cv-progress');
+  uploadBtn.disabled = true;
+  progress.style.display = 'flex';
+
+  try {
+    // Upload to Supabase Storage
+    const { data: storageData, error: storageError } = await sb()
+      .storage.from('documents')
+      .upload('resume.pdf', selectedFile, {
+        upsert: true,
+        contentType: 'application/pdf'
+      });
+
+    if (storageError) throw new Error('Storage upload failed: ' + storageError.message);
+
+    // Get the public URL
+    const { data: urlData } = sb().storage.from('documents').getPublicUrl('resume.pdf');
+    const publicUrl = urlData.publicUrl;
+
+    // Save record to documents table
+    const existing = await sb().from('documents').select('id').eq('type','cv').maybeSingle();
+    if (existing.data) {
+      await sb().from('documents').update({
+        file_url: publicUrl,
+        file_name: selectedFile.name,
+        updated_at: new Date().toISOString()
+      }).eq('type','cv');
+    } else {
+      await sb().from('documents').insert({
+        type: 'cv',
+        name: 'Curriculum Vitae',
+        file_url: publicUrl,
+        file_name: selectedFile.name,
+        is_public: true,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      });
+    }
+
+    showToast('✅ CV uploaded! Download CV button is now live on your portfolio.', 'success');
+    selectedFile = null;
+    document.getElementById('cv-selected').textContent = '';
+    uploadBtn.disabled = true;
+    loadCurrentCv();
+
+  } catch (err) {
+    showToast('Upload failed: ' + err.message, 'error');
+    uploadBtn.disabled = false;
   }
 
-  uploadBtn?.addEventListener('click', async () => {
-    if (!selectedFile) return;
-    uploadBtn.disabled = true;
-    if (progress) progress.style.display = 'flex';
-    try {
-      const url = await uploadCv(selectedFile);
-      showToast('CV uploaded successfully!', 'success');
-      loadCv();
-      selectedFile = null;
-      if (selectedEl) selectedEl.textContent = '';
-    } catch (err) {
-      showToast('Upload failed: ' + err.message, 'error');
-    } finally {
-      uploadBtn.disabled = true;
-      if (progress) progress.style.display = 'none';
-    }
-  });
+  progress.style.display = 'none';
+});
 
-  deleteBtn?.addEventListener('click', async () => {
-    if (!confirm('Delete the current CV? The Download CV button will show as unavailable until you upload a new one.')) return;
-    try {
-      const { error } = await db().storage.from('documents').remove(['resume.pdf']);
-      if (error) throw error;
-      await db().from('documents').delete().eq('type', 'cv');
-      showToast('CV deleted.', 'success');
-      loadCv();
-    } catch (err) {
-      showToast('Delete failed: ' + err.message, 'error');
-    }
-  });
+// Delete CV
+document.getElementById('cv-delete-btn').addEventListener('click', async () => {
+  if (!confirm('Remove the CV? The Download CV button will disappear from your portfolio.')) return;
+  try {
+    await sb().storage.from('documents').remove(['resume.pdf']);
+    await sb().from('documents').delete().eq('type','cv');
+    showToast('CV removed.', 'success');
+    loadCurrentCv();
+  } catch(err) {
+    showToast('Error: ' + err.message, 'error');
+  }
 });
 </script>
 </body>
