@@ -148,69 +148,15 @@ function initReveal() {
    CV AVAILABILITY CHECK
    HEAD request — hide buttons if file returns 404
 ---------------------------------------------------------------- */
+/* ----------------------------------------------------------------
+   CV BUTTON SETUP
+   Buttons are visible by default pointing to Supabase.
+   portfolio-data.js updates href when a CV is uploaded.
+---------------------------------------------------------------- */
 function checkCvAvailability() {
-  // CV availability is now handled by portfolio-data.js which reads from Supabase.
-  // Hide all CV buttons by default; portfolio-data.js will show them if a CV exists.
-  const SUPABASE_URL = 'https://crjtovwkqttpycnbuxvs.supabase.co';
-  const ANON_KEY     = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNyanRvdndrcXR0cHljbmJ1eHZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODQzOTksImV4cCI6MjExMjg2MDM5OX0.cBOvrL7RyTe2ogBRuR2f-IFtpvbexwpPl3-PPTNNbDg';
-
-  const cvBtnIds = ['nav-cv-btn', 'mobile-cv-btn', 'hero-cv-btn'];
-  const allCvEls = cvBtnIds.map(id => document.getElementById(id)).filter(Boolean);
-  const cvCard   = document.getElementById('cv-card');
-
-  // Hide initially — portfolio-data.js will unhide if CV exists in Supabase
-  allCvEls.forEach(el => {
-    el.style.opacity = '0.4';
-    el.style.pointerEvents = 'none';
-    el.setAttribute('aria-disabled', 'true');
-  });
-
-  // Check Supabase for a CV document
-  fetch(`${SUPABASE_URL}/rest/v1/documents?type=eq.cv&select=file_url,file_name&limit=1`, {
-    headers: { 'apikey': ANON_KEY, 'Authorization': `Bearer ${ANON_KEY}` }
-  })
-  .then(r => r.json())
-  .then(data => {
-    if (data && data.length > 0 && data[0].file_url) {
-      const url  = data[0].file_url;
-      const name = data[0].file_name || 'resume.pdf';
-
-      // Activate all CV buttons with the real URL
-      allCvEls.forEach(el => {
-        el.href = url;
-        el.setAttribute('download', name);
-        el.style.opacity = '';
-        el.style.pointerEvents = '';
-        el.removeAttribute('aria-disabled');
-      });
-
-      // Activate CV card in documents section
-      if (cvCard) {
-        cvCard.style.opacity = '';
-        cvCard.style.pointerEvents = '';
-        cvCard.style.cursor = 'pointer';
-        cvCard.classList.remove('disabled');
-        const desc = cvCard.querySelector('.document-desc');
-        if (desc) desc.textContent = 'Latest CV — click to download';
-        // Make the card clickable
-        cvCard.addEventListener('click', () => window.open(url, '_blank'));
-      }
-    } else {
-      // No CV uploaded — keep buttons hidden, update card text
-      if (cvCard) {
-        const desc = cvCard.querySelector('.document-desc');
-        if (desc) desc.textContent = 'CV not yet uploaded — check back soon';
-      }
-    }
-  })
-  .catch(() => {
-    // Network error — restore buttons so they are not permanently broken
-    allCvEls.forEach(el => {
-      el.style.opacity = '';
-      el.style.pointerEvents = '';
-      el.removeAttribute('aria-disabled');
-    });
-  });
+  // CV activation is handled entirely by portfolio-data.js.
+  // This function intentionally does nothing — kept for compatibility.
+  // portfolio-data.js queries Supabase and updates all CV buttons on load.
 }
 
 /* ----------------------------------------------------------------
