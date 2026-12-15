@@ -235,11 +235,14 @@
       const authorsHL  = authorsRaw
         .replace('Pandit Dhananjay', '<strong>Pandit Dhananjay</strong>')
         .replace('P. Dhananjay',     '<strong>P. Dhananjay</strong>');
+      // Badge colour: green for presented/published, blue for accepted, amber otherwise
+      const rBadge = /presented|published/i.test(r.status||'') ? 'badge-green'
+                   : /accepted/i.test(r.status||'') ? 'badge-blue' : 'badge-amber';
       return `
         <article class="research-card">
           <div class="research-top">
             <h3 class="research-title">${esc(r.title)}</h3>
-            <span class="research-status"><span class="badge badge-amber">${esc(r.status||'Unpublished')}</span></span>
+            <span class="research-status"><span class="badge ${rBadge}">${esc(r.status||'Unpublished')}</span></span>
           </div>
           <p class="research-authors">${authorsHL}</p>
           ${r.venue      ?`<p class="research-venue">${esc(r.venue)}</p>`:''}
