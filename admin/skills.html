@@ -4,92 +4,132 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Skills — Portfolio Admin</title><meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
 <div class="admin-layout">
   <aside class="admin-sidebar" id="admin-sidebar">
-    <div class="view-site-bar"><a href="../" target="_blank" rel="noopener">← View portfolio</a></div>
+    <div class="view-site-bar"><a href="../" target="_blank">← View live site</a></div>
     <div class="sidebar-logo"><div class="sidebar-logo-mark">PD</div><div><div class="sidebar-logo-name">Pandit Dhananjay</div><div class="sidebar-logo-role">Portfolio Admin</div></div></div>
     <nav class="sidebar-nav">
-      <a href="dashboard.html" class="sidebar-link">Dashboard</a>
+      <a href="dashboard.html" class="sidebar-link">🏠 Dashboard</a>
       <div class="sidebar-section-label">Content</div>
-      <a href="profile.html" class="sidebar-link">Profile</a>
-      <a href="cv.html" class="sidebar-link">CV / Resume</a>
-      <a href="projects.html" class="sidebar-link">Projects</a>
-      <a href="research.html" class="sidebar-link">Research</a>
-      <a href="skills.html" class="sidebar-link active">Skills</a>
-      <a href="education.html" class="sidebar-link">Education</a>
-      <a href="documents.html" class="sidebar-link">Documents</a>
+      <a href="profile.html"   class="sidebar-link">👤 Profile &amp; Photo</a>
+      <a href="cv.html"        class="sidebar-link">📄 CV / Resume</a>
+      <a href="projects.html"  class="sidebar-link">📋 Projects</a>
+      <a href="research.html"  class="sidebar-link">📚 Research</a>
+      <a href="skills.html"    class="sidebar-link active">⚡ Skills</a>
+      <a href="education.html" class="sidebar-link">🎓 Education</a>
+      <a href="documents.html" class="sidebar-link">📁 Documents</a>
     </nav>
-    <div class="sidebar-footer"><button class="btn btn-secondary w-full" id="logout-btn">Sign Out</button></div>
+    <div class="sidebar-footer"><div style="padding:0 1.5rem 1rem;"><button class="btn btn-secondary w-full" id="logout-btn">Sign Out</button></div></div>
   </aside>
   <div class="sidebar-overlay" id="sidebar-overlay"></div>
-
   <div class="admin-main">
     <div class="admin-topbar">
-      <div style="display:flex;align-items:center;gap:0.75rem;">
-        <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar">
-          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
+      <div style="display:flex;align-items:center;gap:.75rem;">
+        <button class="sidebar-toggle" id="sidebar-toggle"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
         <span class="admin-topbar-title">Skills</span>
       </div>
     </div>
-
     <div class="admin-content">
-      <div class="page-header">
-        <h2>Skills</h2>
-        <p>Add and remove skills. Only list technologies you have actually used in projects.</p>
-      </div>
+      <div class="page-header"><h2>Skills</h2><p>Add and remove skills. Only list technologies you have actually used.</p></div>
 
       <div class="card">
         <div class="card-title">Current Skills</div>
-        <div class="table-wrap">
-          <table class="admin-table">
-            <thead><tr><th>Skill Name</th><th>Category</th><th>Order</th><th>Action</th></tr></thead>
-            <tbody id="skills-tbody">
-              <tr><td colspan="4" style="padding:1.5rem;text-align:center;color:var(--text-muted)">Loading…</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <div id="skills-list"><div style="padding:1rem;color:#64748b;"><span class="spinner-dark"></span> Loading…</div></div>
       </div>
 
       <div class="card">
         <div class="card-title">Add Skill</div>
-        <form id="skill-form" novalidate>
-          <div class="grid-2">
-            <div class="form-group">
-              <label class="form-label">Skill Name *</label>
-              <input type="text" name="name" class="form-input" required placeholder="e.g. PyTorch">
-            </div>
-            <div class="form-group">
-              <label class="form-label">Category</label>
-              <select name="category" class="form-input">
-                <option value="Programming Languages">Programming Languages</option>
-                <option value="Web Fundamentals">Web Fundamentals</option>
-                <option value="Frameworks &amp; Libraries">Frameworks &amp; Libraries</option>
-                <option value="AI / ML / CV">AI / ML / CV</option>
-                <option value="Development Tools">Development Tools</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label class="form-label">Sort Order</label>
-              <input type="number" name="sort_order" class="form-input" value="99" min="1" max="999">
-            </div>
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">Skill Name *</label><input type="text" id="s-name" class="form-input" placeholder="e.g. PyTorch"></div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="s-cat" class="form-input">
+              <option value="Programming Languages">Programming Languages</option>
+              <option value="Web Fundamentals">Web Fundamentals</option>
+              <option value="Frameworks &amp; Libraries">Frameworks &amp; Libraries</option>
+              <option value="AI / ML / CV">AI / ML / CV</option>
+              <option value="Development Tools">Development Tools</option>
+              <option value="Other">Other</option>
+            </select>
           </div>
-          <button type="submit" class="btn btn-primary">Add Skill</button>
-        </form>
+          <div class="form-group"><label class="form-label">Sort Order</label><input type="number" id="s-order" class="form-input" value="99" min="1" max="999"></div>
+        </div>
+        <button class="btn btn-primary" id="s-add-btn">Add Skill</button>
       </div>
     </div>
   </div>
 </div>
 <div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="js/config.js" onerror="console.warn('config.js not found')"></script>
-<script src="js/supabase-client.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/admin.js"></script>
+<script>
+'use strict';
+const SB_URL='https://crjtovwkqttpycnbuxvs.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNyanRvdndrcXR0cHljbmJ1eHZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODQzOTksImV4cCI6MjExMjg2MDM5OX0.cBOvrL7RyTe2ogBRuR2f-IFtpvbexwpPl3-PPTNNbDg';
+let _sb;function sb(){return _sb||(_sb=window.supabase.createClient(SB_URL,SB_KEY));}
+let _tt;function toast(m,t='info'){const el=document.getElementById('toast');clearTimeout(_tt);el.className='toast '+t;el.textContent=m;el.classList.add('show');_tt=setTimeout(()=>el.classList.remove('show'),4500);}
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+document.getElementById('sidebar-toggle')?.addEventListener('click',()=>{document.getElementById('admin-sidebar')?.classList.toggle('open');document.getElementById('sidebar-overlay')?.classList.toggle('show');});
+document.getElementById('sidebar-overlay')?.addEventListener('click',()=>{document.getElementById('admin-sidebar')?.classList.remove('open');document.getElementById('sidebar-overlay')?.classList.remove('show');});
+document.getElementById('logout-btn')?.addEventListener('click',async()=>{await sb().auth.signOut();window.location.href='index.html';});
+
+window.addEventListener('load',async()=>{
+  const {data:sess}=await sb().auth.getSession();
+  if(!sess.session){window.location.href='index.html';return;}
+  loadSkills();
+});
+
+async function loadSkills(){
+  const list=document.getElementById('skills-list');
+  const {data,error}=await sb().from('skills').select('*').order('category',{ascending:true}).order('sort_order',{ascending:true});
+  if(error||!data?.length){list.innerHTML='<div style="padding:1rem;color:#64748b;">No skills yet.</div>';return;}
+
+  // Group by category
+  const groups={};
+  data.forEach(s=>{(groups[s.category]=groups[s.category]||[]).push(s);});
+
+  list.innerHTML=Object.entries(groups).map(([cat,items])=>`
+    <div style="margin-bottom:1rem;">
+      <div style="font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#64748b;margin-bottom:.5rem;padding:.4rem 0;border-bottom:1px solid #f1f5f9;">${esc(cat)}</div>
+      ${items.map(s=>`
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:.5rem .75rem;border-radius:6px;hover:background:#f8fafc;">
+          <span style="font-size:.875rem;font-weight:500;">${esc(s.name)}</span>
+          <button onclick="deleteSkill('${s.id}')" class="btn btn-danger" style="padding:.2rem .55rem;font-size:.72rem;">Remove</button>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+async function deleteSkill(id){
+  if(!confirm('Remove this skill?'))return;
+  const {error}=await sb().from('skills').delete().eq('id',id);
+  if(error){toast('Error: '+error.message,'error');return;}
+  toast('Skill removed.','success');loadSkills();
+}
+window.deleteSkill=deleteSkill;
+
+document.getElementById('s-add-btn').addEventListener('click',async()=>{
+  const name=document.getElementById('s-name').value.trim();
+  if(!name){toast('Skill name is required.','error');return;}
+  const btn=document.getElementById('s-add-btn');btn.disabled=true;
+  try{
+    const {error}=await sb().from('skills').insert({
+      name,
+      category:document.getElementById('s-cat').value,
+      sort_order:parseInt(document.getElementById('s-order').value)||99,
+      created_at:new Date().toISOString(),
+    });
+    if(error)throw error;
+    toast('✅ Skill added!','success');
+    document.getElementById('s-name').value='';
+    document.getElementById('s-order').value='99';
+    loadSkills();
+  }catch(err){toast('Error: '+err.message,'error');}
+  btn.disabled=false;
+});
+</script>
 </body>
 </html>
