@@ -186,22 +186,14 @@ function showToast(msg, type = 'info') {
 window.showToast = showToast;
 
 /* ----------------------------------------------------------------
-   CONTACT FORM — EmailJS
-   Service:  Gmail connected in EmailJS dashboard
-   Template: sends {{from_name}}, {{from_email}}, {{message}} to panditdhananjay933@gmail.com
+   CONTACT FORM — Web3Forms
+   Delivers submissions directly to panditdhananjay933@gmail.com
 ---------------------------------------------------------------- */
-const EMAILJS_PUBLIC_KEY  = 'YOUR_EMAILJS_PUBLIC_KEY';   // Account → General → Public Key
-const EMAILJS_SERVICE_ID  = 'YOUR_EMAILJS_SERVICE_ID';   // Email Services → Service ID
-const EMAILJS_TEMPLATE_ID = 'YOUR_EMAILJS_TEMPLATE_ID';  // Email Templates → Template ID
+const WEB3FORMS_KEY = '8aebfad6-9448-475d-9509-ff9ab04cc1ae';
 
 function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
-
-  // Initialise EmailJS with your public key
-  if (window.emailjs) {
-    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
-  }
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -231,18 +223,29 @@ function initContactForm() {
     }
 
     try {
-      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-        from_name:  name,
-        from_email: email,
-        message:    message,
-        to_email:   'panditdhananjay933@gmail.com',
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject:    'Portfolio enquiry from ' + name,
+          from_name:  name,
+          email:      email,
+          message:    message,
+        }),
       });
 
-      showToast('Message sent! I will get back to you soon.', 'success');
-      form.reset();
+      const data = await res.json();
+
+      if (data.success) {
+        showToast('Message sent! I will get back to you soon.', 'success');
+        form.reset();
+      } else {
+        showToast('Message could not be sent. Please email me directly.', 'error');
+      }
     } catch (err) {
-      console.error('EmailJS error:', err);
-      showToast('Message could not be sent. Please email me directly.', 'error');
+      console.error('Web3Forms error:', err);
+      showToast('Network error. Please email me directly.', 'error');
     } finally {
       if (submit) {
         submit.disabled = false;
