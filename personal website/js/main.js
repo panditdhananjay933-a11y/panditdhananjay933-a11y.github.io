@@ -148,60 +148,15 @@ function initReveal() {
    CV AVAILABILITY CHECK
    HEAD request — hide buttons if file returns 404
 ---------------------------------------------------------------- */
+/* ----------------------------------------------------------------
+   CV BUTTON SETUP
+   Buttons are visible by default pointing to Supabase.
+   portfolio-data.js updates href when a CV is uploaded.
+---------------------------------------------------------------- */
 function checkCvAvailability() {
-  // CV availability is now handled by portfolio-data.js which reads from Supabase.
-  // Hide all CV buttons by default; portfolio-data.js will show them if a CV exists.
-  const SUPABASE_URL = 'https://crjtovwkqttpycnbuxvs.supabase.co';
-  const ANON_KEY     = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNyanRvdndrcXR0cHljbmJ1eHZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODQzOTksImV4cCI6MjExMjg2MDM5OX0.cBOvrL7RyTe2ogBRuR2f-IFtpvbexwpPl3-PPTNNbDg';
-
-  const cvBtnIds = ['nav-cv-btn', 'mobile-cv-btn', 'hero-cv-btn'];
-  const allCvEls = cvBtnIds.map(id => document.getElementById(id)).filter(Boolean);
-  const cvCard   = document.getElementById('cv-card');
-
-  allCvEls.forEach(el => {
-    el.style.opacity = '0.4';
-    el.style.pointerEvents = 'none';
-    el.setAttribute('aria-disabled', 'true');
-  });
-
-  fetch(`${SUPABASE_URL}/rest/v1/documents?type=eq.cv&select=file_url,file_name&limit=1`, {
-    headers: { 'apikey': ANON_KEY, 'Authorization': `Bearer ${ANON_KEY}` }
-  })
-  .then(r => r.json())
-  .then(data => {
-    if (data && data.length > 0 && data[0].file_url) {
-      const url  = data[0].file_url;
-      const name = data[0].file_name || 'resume.pdf';
-      allCvEls.forEach(el => {
-        el.href = url;
-        el.setAttribute('download', name);
-        el.style.opacity = '';
-        el.style.pointerEvents = '';
-        el.removeAttribute('aria-disabled');
-      });
-      if (cvCard) {
-        cvCard.style.opacity = '';
-        cvCard.style.pointerEvents = '';
-        cvCard.style.cursor = 'pointer';
-        cvCard.classList.remove('disabled');
-        const desc = cvCard.querySelector('.document-desc');
-        if (desc) desc.textContent = 'Latest CV — click to download';
-        cvCard.addEventListener('click', () => window.open(url, '_blank'));
-      }
-    } else {
-      if (cvCard) {
-        const desc = cvCard.querySelector('.document-desc');
-        if (desc) desc.textContent = 'CV not yet uploaded — check back soon';
-      }
-    }
-  })
-  .catch(() => {
-    allCvEls.forEach(el => {
-      el.style.opacity = '';
-      el.style.pointerEvents = '';
-      el.removeAttribute('aria-disabled');
-    });
-  });
+  // CV activation is handled entirely by portfolio-data.js.
+  // This function intentionally does nothing — kept for compatibility.
+  // portfolio-data.js queries Supabase and updates all CV buttons on load.
 }
 
 /* ----------------------------------------------------------------
@@ -231,55 +186,32 @@ function showToast(msg, type = 'info') {
 window.showToast = showToast;
 
 /* ----------------------------------------------------------------
-   CONTACT FORM
+   CONTACT FORM — EmailJS
+   Service:  Gmail connected in EmailJS dashboard
+   Template: sends {{from_name}}, {{from_email}}, {{message}} to panditdhananjay933@gmail.com
 ---------------------------------------------------------------- */
+const EMAILJS_PUBLIC_KEY  = 'YOUR_EMAILJS_PUBLIC_KEY';   // Account → General → Public Key
+const EMAILJS_SERVICE_ID  = 'YOUR_EMAILJS_SERVICE_ID';   // Email Services → Service ID
+const EMAILJS_TEMPLATE_ID = 'YOUR_EMAILJS_TEMPLATE_ID';  // Email Templates → Template ID
+
 function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
 
-  // Don't intercept if Formspree ID is configured
-  const action = form.getAttribute('action') || '';
-  if (action.includes('YOUR_FORM_ID')) {
-    // Formspree not configured — intercept and show mailto fallback
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-
-      const name    = form.querySelector('#cf-name')?.value.trim() || '';
-      const email   = form.querySelector('#cf-email')?.value.trim() || '';
-      const message = form.querySelector('#cf-message')?.value.trim() || '';
-
-      if (!name || !email || !message) {
-        showToast('Please fill in all required fields.', 'error');
-        return;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        showToast('Please enter a valid email address.', 'error');
-        return;
-      }
-
-      // Mailto fallback
-      const subject = encodeURIComponent('Portfolio enquiry — ' + name);
-      const body    = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\n${message}`
-      );
-      window.location.href = `mailto:panditdhananjay933@gmail.com?subject=${subject}&body=${body}`;
-      showToast('Opening your email client…', 'info');
-    });
-    return;
+  // Initialise EmailJS with your public key
+  if (window.emailjs) {
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
   }
 
-  // Formspree AJAX submission
   form.addEventListener('submit', async e => {
     e.preventDefault();
 
-    const name    = form.querySelector('#cf-name')?.value.trim() || '';
-    const email   = form.querySelector('#cf-email')?.value.trim() || '';
-    const message = form.querySelector('#cf-message')?.value.trim() || '';
-    const honeypot = form.querySelector('[name="_gotcha"]')?.value || '';
+    const name     = form.querySelector('#cf-name')?.value.trim()    || '';
+    const email    = form.querySelector('#cf-email')?.value.trim()   || '';
+    const message  = form.querySelector('#cf-message')?.value.trim() || '';
+    const honeypot = form.querySelector('[name="_gotcha"]')?.value   || '';
 
-    if (honeypot) return; // Spam
+    if (honeypot) return; // Spam bot
 
     if (!name || !email || !message) {
       showToast('Please fill in all required fields.', 'error');
@@ -299,20 +231,18 @@ function initContactForm() {
     }
 
     try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form),
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        from_name:  name,
+        from_email: email,
+        message:    message,
+        to_email:   'panditdhananjay933@gmail.com',
       });
 
-      if (res.ok) {
-        showToast('Message sent! I will get back to you soon.', 'success');
-        form.reset();
-      } else {
-        showToast('Message could not be sent. Please email me directly.', 'error');
-      }
-    } catch {
-      showToast('Network error. Please email me directly.', 'error');
+      showToast('Message sent! I will get back to you soon.', 'success');
+      form.reset();
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      showToast('Message could not be sent. Please email me directly.', 'error');
     } finally {
       if (submit) {
         submit.disabled = false;

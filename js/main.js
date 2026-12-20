@@ -186,55 +186,32 @@ function showToast(msg, type = 'info') {
 window.showToast = showToast;
 
 /* ----------------------------------------------------------------
-   CONTACT FORM
+   CONTACT FORM — EmailJS
+   Service:  Gmail connected in EmailJS dashboard
+   Template: sends {{from_name}}, {{from_email}}, {{message}} to panditdhananjay933@gmail.com
 ---------------------------------------------------------------- */
+const EMAILJS_PUBLIC_KEY  = 'YOUR_EMAILJS_PUBLIC_KEY';   // Account → General → Public Key
+const EMAILJS_SERVICE_ID  = 'YOUR_EMAILJS_SERVICE_ID';   // Email Services → Service ID
+const EMAILJS_TEMPLATE_ID = 'YOUR_EMAILJS_TEMPLATE_ID';  // Email Templates → Template ID
+
 function initContactForm() {
   const form = document.getElementById('contact-form');
   if (!form) return;
 
-  // Don't intercept if Formspree ID is configured
-  const action = form.getAttribute('action') || '';
-  if (action.includes('YOUR_FORM_ID')) {
-    // Formspree not configured — intercept and show mailto fallback
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-
-      const name    = form.querySelector('#cf-name')?.value.trim() || '';
-      const email   = form.querySelector('#cf-email')?.value.trim() || '';
-      const message = form.querySelector('#cf-message')?.value.trim() || '';
-
-      if (!name || !email || !message) {
-        showToast('Please fill in all required fields.', 'error');
-        return;
-      }
-
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email)) {
-        showToast('Please enter a valid email address.', 'error');
-        return;
-      }
-
-      // Mailto fallback
-      const subject = encodeURIComponent('Portfolio enquiry — ' + name);
-      const body    = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\n${message}`
-      );
-      window.location.href = `mailto:panditdhananjay933@gmail.com?subject=${subject}&body=${body}`;
-      showToast('Opening your email client…', 'info');
-    });
-    return;
+  // Initialise EmailJS with your public key
+  if (window.emailjs) {
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
   }
 
-  // Formspree AJAX submission
   form.addEventListener('submit', async e => {
     e.preventDefault();
 
-    const name    = form.querySelector('#cf-name')?.value.trim() || '';
-    const email   = form.querySelector('#cf-email')?.value.trim() || '';
-    const message = form.querySelector('#cf-message')?.value.trim() || '';
-    const honeypot = form.querySelector('[name="_gotcha"]')?.value || '';
+    const name     = form.querySelector('#cf-name')?.value.trim()    || '';
+    const email    = form.querySelector('#cf-email')?.value.trim()   || '';
+    const message  = form.querySelector('#cf-message')?.value.trim() || '';
+    const honeypot = form.querySelector('[name="_gotcha"]')?.value   || '';
 
-    if (honeypot) return; // Spam
+    if (honeypot) return; // Spam bot
 
     if (!name || !email || !message) {
       showToast('Please fill in all required fields.', 'error');
@@ -254,20 +231,18 @@ function initContactForm() {
     }
 
     try {
-      const res = await fetch(form.action, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(form),
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        from_name:  name,
+        from_email: email,
+        message:    message,
+        to_email:   'panditdhananjay933@gmail.com',
       });
 
-      if (res.ok) {
-        showToast('Message sent! I will get back to you soon.', 'success');
-        form.reset();
-      } else {
-        showToast('Message could not be sent. Please email me directly.', 'error');
-      }
-    } catch {
-      showToast('Network error. Please email me directly.', 'error');
+      showToast('Message sent! I will get back to you soon.', 'success');
+      form.reset();
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      showToast('Message could not be sent. Please email me directly.', 'error');
     } finally {
       if (submit) {
         submit.disabled = false;

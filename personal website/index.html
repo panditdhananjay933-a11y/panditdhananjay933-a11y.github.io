@@ -910,13 +910,11 @@
         </nav>
       </div>
 
-      <!-- Contact form (Formspree-ready) -->
+      <!-- Contact form -->
       <div class="contact-form-wrap reveal">
         <h3 class="contact-form-title">Send a Message</h3>
         <form
           id="contact-form"
-          action="https://formspree.io/f/YOUR_FORM_ID"
-          method="POST"
           novalidate>
           <!-- Honeypot -->
           <input type="text" name="_gotcha" class="form-input honeypot" tabindex="-1" autocomplete="off">
@@ -942,12 +940,7 @@
             <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
             Send Message
           </button>
-          <p class="form-note">
-            To activate this form, replace <code>YOUR_FORM_ID</code> with your
-            <a href="https://formspree.io" target="_blank" rel="noopener">Formspree</a> form ID in
-            the HTML, or contact me directly at
-            <a href="mailto:panditdhananjay933@gmail.com">panditdhananjay933@gmail.com</a>.
-          </p>
+
         </form>
       </div>
 
@@ -994,6 +987,7 @@
 <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <!-- JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script src="js/main.js"></script>
 <script>
   // Re-enable scroll reveal after page load (progressive enhancement)
