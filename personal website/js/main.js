@@ -201,7 +201,7 @@ function initContactForm() {
     const name     = form.querySelector('#cf-name')?.value.trim()    || '';
     const email    = form.querySelector('#cf-email')?.value.trim()   || '';
     const message  = form.querySelector('#cf-message')?.value.trim() || '';
-    const honeypot = form.querySelector('[name="_gotcha"]')?.value   || '';
+    const honeypot = form.querySelector('[name="botcheck"]')?.checked || false;
 
     if (honeypot) return; // Spam bot
 
@@ -241,6 +241,7 @@ function initContactForm() {
         showToast('Message sent! I will get back to you soon.', 'success');
         form.reset();
       } else {
+        console.error('Web3Forms rejected:', data);
         showToast('Message could not be sent. Please email me directly.', 'error');
       }
     } catch (err) {
