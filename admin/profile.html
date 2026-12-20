@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile — Portfolio Admin</title><meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%230a192f'/><text y='.88em' font-size='58' x='10' fill='white' font-weight='900' font-family='sans-serif'>PD</text></svg>">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="view-site-bar"><a href="../" target="_blank">← View live site</a></div>
+    <div class="sidebar-logo"><div class="sidebar-logo-mark">PD</div><div><div class="sidebar-logo-name">Pandit Dhananjay</div><div class="sidebar-logo-role">Portfolio Admin</div></div></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">🏠 Dashboard</a>
+      <div class="sidebar-section-label">Content</div>
+      <a href="profile.html"   class="sidebar-link active">👤 Profile &amp; Photo</a>
+      <a href="cv.html"        class="sidebar-link">📄 CV / Resume</a>
+      <a href="projects.html"  class="sidebar-link">📋 Projects</a>
+      <a href="research.html"  class="sidebar-link">📚 Research</a>
+      <a href="skills.html"    class="sidebar-link">⚡ Skills</a>
+      <a href="education.html" class="sidebar-link">🎓 Education</a>
+      <a href="documents.html" class="sidebar-link">📁 Documents</a>
+    </nav>
+    <div class="sidebar-footer"><div style="padding:0 1.5rem 1rem;"><button class="btn btn-secondary w-full" id="logout-btn">Sign Out</button></div></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:.75rem;">
+        <button class="sidebar-toggle" id="sidebar-toggle">
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <span class="admin-topbar-title">Profile &amp; Photo</span>
+      </div>
+    </div>
+
+    <div class="admin-content">
+      <div class="page-header">
+        <h2>Profile Management</h2>
+        <p>All changes appear on your live portfolio immediately after saving.</p>
+      </div>
+
+      <!-- Photo card -->
+      <div class="card">
+        <div class="card-title">Profile Photo</div>
+        <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;">
+          <!-- Current photo preview -->
+          <div style="width:90px;height:90px;border-radius:50%;overflow:hidden;border:3px solid #e2e8f0;background:#f1f5f9;flex-shrink:0;position:relative;">
+            <img id="photo-preview" src="" alt="Profile photo" style="width:100%;height:100%;object-fit:cover;display:none;">
+            <div id="photo-initials" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:1.75rem;font-weight:800;color:#0ea5e9;font-family:monospace;">PD</div>
+          </div>
+          <div style="flex:1;min-width:200px;">
+            <div class="file-drop" id="photo-drop" style="padding:.875rem 1.25rem;">
+              <div class="file-drop-text"><strong>Click to upload photo</strong> or drag here</div>
+              <div class="file-drop-accept">JPEG, PNG, WebP — max 5 MB</div>
+            </div>
+            <input type="file" id="photo-input" accept="image/jpeg,image/png,image/webp" class="hidden-file-input">
+            <div id="photo-status" class="text-muted mt-1" style="font-size:.8rem;"></div>
+            <button class="btn btn-primary" id="photo-upload-btn" style="margin-top:.75rem;display:none;">
+              Upload Photo to Site
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile form -->
+      <form id="profile-form">
+        <div class="card">
+          <div class="card-title">Identity</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="f-name" name="full_name" class="form-input" placeholder="Pandit Dhananjay">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Professional Headline</label>
+              <input type="text" id="f-headline" name="headline" class="form-input" placeholder="Junior Software Developer | Computer Engineering">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Introduction (shown in hero section)</label>
+            <textarea id="f-intro" name="intro" class="form-input" rows="4"></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Contact Information</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" id="f-email" name="email" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone</label>
+              <input type="tel" id="f-phone" name="phone" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Location</label>
+              <input type="text" id="f-location" name="location" class="form-input" placeholder="Nepal">
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Social Links</div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">LinkedIn URL</label>
+              <input type="url" id="f-linkedin" name="linkedin_url" class="form-input">
+            </div>
+            <div class="form-group">
+              <label class="form-label">GitHub URL</label>
+              <input type="url" id="f-github" name="github_url" class="form-input">
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="save-btn" style="min-width:140px;">
+          Save Profile
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+'use strict';
+const SB_URL = 'https://crjtovwkqttpycnbuxvs.supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNyanRvdndrcXR0cHljbmJ1eHZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODQzOTksImV4cCI6MjExMjg2MDM5OX0.cBOvrL7RyTe2ogBRuR2f-IFtpvbexwpPl3-PPTNNbDg';
+let _sb;
+function sb() { return _sb || (_sb = window.supabase.createClient(SB_URL, SB_KEY)); }
+
+/* Toast */
+let _tt;
+function toast(msg, type='info') {
+  const t = document.getElementById('toast');
+  clearTimeout(_tt); t.className='toast '+type; t.textContent=msg; t.classList.add('show');
+  _tt = setTimeout(()=>t.classList.remove('show'), 4500);
+}
+
+/* Sidebar */
+document.getElementById('sidebar-toggle')?.addEventListener('click',()=>{
+  document.getElementById('admin-sidebar')?.classList.toggle('open');
+  document.getElementById('sidebar-overlay')?.classList.toggle('show');
+});
+document.getElementById('sidebar-overlay')?.addEventListener('click',()=>{
+  document.getElementById('admin-sidebar')?.classList.remove('open');
+  document.getElementById('sidebar-overlay')?.classList.remove('show');
+});
+document.getElementById('logout-btn')?.addEventListener('click',async()=>{
+  await sb().auth.signOut(); window.location.href='index.html';
+});
+
+/* Load profile on page open */
+let selectedPhotoFile = null;
+
+window.addEventListener('load', async () => {
+  const { data: sess } = await sb().auth.getSession();
+  if (!sess.session) { window.location.href = 'index.html'; return; }
+
+  const { data: p } = await sb().from('profile').select('*').eq('id',1).maybeSingle();
+  if (p) {
+    document.getElementById('f-name').value     = p.full_name    || '';
+    document.getElementById('f-headline').value = p.headline     || '';
+    document.getElementById('f-intro').value    = p.intro        || '';
+    document.getElementById('f-email').value    = p.email        || '';
+    document.getElementById('f-phone').value    = p.phone        || '';
+    document.getElementById('f-location').value = p.location     || '';
+    document.getElementById('f-linkedin').value = p.linkedin_url || '';
+    document.getElementById('f-github').value   = p.github_url   || '';
+
+    if (p.photo_url) {
+      const img = document.getElementById('photo-preview');
+      const ini = document.getElementById('photo-initials');
+      img.src = p.photo_url;
+      img.style.display = 'block';
+      ini.style.display = 'none';
+    }
+  }
+});
+
+/* Photo selection */
+const photoInput = document.getElementById('photo-input');
+const photoDrop  = document.getElementById('photo-drop');
+const photoUploadBtn = document.getElementById('photo-upload-btn');
+
+photoDrop.addEventListener('click', ()=> photoInput.click());
+photoDrop.addEventListener('dragover', e=>{ e.preventDefault(); photoDrop.classList.add('drag-over'); });
+photoDrop.addEventListener('dragleave', ()=> photoDrop.classList.remove('drag-over'));
+photoDrop.addEventListener('drop', e=>{
+  e.preventDefault(); photoDrop.classList.remove('drag-over');
+  if (e.dataTransfer.files[0]) selectPhoto(e.dataTransfer.files[0]);
+});
+photoInput.addEventListener('change', ()=>{ if (photoInput.files[0]) selectPhoto(photoInput.files[0]); });
+
+function selectPhoto(file) {
+  if (!['image/jpeg','image/png','image/webp'].includes(file.type)) {
+    toast('Please select a JPEG, PNG or WebP image.', 'error'); return;
+  }
+  if (file.size > 5*1024*1024) { toast('Photo must be under 5 MB.', 'error'); return; }
+  selectedPhotoFile = file;
+
+  // Show preview instantly
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById('photo-preview');
+    const ini = document.getElementById('photo-initials');
+    img.src = e.target.result;
+    img.style.display = 'block';
+    ini.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+
+  document.getElementById('photo-status').textContent =
+    '📎 ' + file.name + ' (' + (file.size/1024/1024).toFixed(2) + ' MB) — click Upload to save';
+  photoUploadBtn.style.display = 'inline-flex';
+}
+
+/* Upload photo to Supabase Storage → save URL in profile table */
+photoUploadBtn.addEventListener('click', async () => {
+  if (!selectedPhotoFile) return;
+  photoUploadBtn.disabled = true;
+  photoUploadBtn.textContent = 'Uploading…';
+
+  try {
+    // Upload to Storage bucket 'profile'
+    const ext      = selectedPhotoFile.name.split('.').pop();
+    const filePath = 'profile.' + ext;
+    const { error: upErr } = await sb().storage.from('profile')
+      .upload(filePath, selectedPhotoFile, { upsert: true, contentType: selectedPhotoFile.type });
+    if (upErr) throw new Error('Storage: ' + upErr.message);
+
+    // Get public URL
+    const { data: urlData } = sb().storage.from('profile').getPublicUrl(filePath);
+    // Add cache-busting so browsers load the new image
+    const photoUrl = urlData.publicUrl + '?t=' + Date.now();
+
+    // Save URL to profile table
+    const { error: dbErr } = await sb().from('profile')
+      .update({ photo_url: photoUrl, updated_at: new Date().toISOString() })
+      .eq('id', 1);
+    if (dbErr) throw new Error('Database: ' + dbErr.message);
+
+    toast('✅ Photo uploaded! It is now live on your portfolio.', 'success');
+    document.getElementById('photo-status').textContent = '✅ Photo saved to portfolio';
+    photoUploadBtn.style.display = 'none';
+    selectedPhotoFile = null;
+  } catch(err) {
+    toast('Upload failed: ' + err.message, 'error');
+    photoUploadBtn.disabled = false;
+    photoUploadBtn.textContent = 'Upload Photo to Site';
+  }
+});
+
+/* Save profile text fields */
+document.getElementById('profile-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('save-btn');
+  btn.disabled = true; btn.textContent = 'Saving…';
+
+  try {
+    const payload = {
+      full_name:    document.getElementById('f-name').value.trim(),
+      headline:     document.getElementById('f-headline').value.trim(),
+      intro:        document.getElementById('f-intro').value.trim(),
+      email:        document.getElementById('f-email').value.trim(),
+      phone:        document.getElementById('f-phone').value.trim(),
+      location:     document.getElementById('f-location').value.trim(),
+      linkedin_url: document.getElementById('f-linkedin').value.trim(),
+      github_url:   document.getElementById('f-github').value.trim(),
+      updated_at:   new Date().toISOString(),
+    };
+
+    const { error } = await sb().from('profile').update(payload).eq('id', 1);
+    if (error) throw error;
+
+    toast('✅ Profile saved! Changes are live on your portfolio.', 'success');
+  } catch(err) {
+    toast('Error saving profile: ' + err.message, 'error');
+  }
+  btn.disabled = false; btn.textContent = 'Save Profile';
+});
+</script>
+</body>
+</html>

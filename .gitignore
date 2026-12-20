@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Build artifacts
+_site/
+node_modules/
+*.log
+
+# NEVER commit the service-role key — the anon key is safe to commit

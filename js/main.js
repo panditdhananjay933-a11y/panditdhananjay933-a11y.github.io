@@ -1,0 +1,291 @@
+/**
+ * Pandit Dhananjay — Portfolio
+ * main.js: navigation, scroll reveal, CV availability, contact form
+ */
+
+'use strict';
+
+/* ----------------------------------------------------------------
+   SCROLL PROGRESS BAR
+---------------------------------------------------------------- */
+const scrollBar = document.getElementById('scroll-bar');
+
+function updateScrollBar() {
+  if (!scrollBar) return;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  if (docH <= 0) return;
+  const pct = (window.scrollY / docH) * 100;
+  scrollBar.style.width = pct + '%';
+}
+
+/* ----------------------------------------------------------------
+   NAVBAR — scroll state
+---------------------------------------------------------------- */
+const navbar = document.getElementById('navbar');
+
+function updateNavbar() {
+  if (!navbar) return;
+  if (window.scrollY > 20) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+}
+
+/* ----------------------------------------------------------------
+   ACTIVE NAV LINK — intersection-based
+---------------------------------------------------------------- */
+function initActiveLinks() {
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  if (!sections.length || !navLinks.length) return;
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.nav-link[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-64px 0px -40% 0px' });
+
+  sections.forEach(s => io.observe(s));
+}
+
+/* ----------------------------------------------------------------
+   MOBILE NAV TOGGLE
+---------------------------------------------------------------- */
+const navToggle  = document.getElementById('nav-toggle');
+const mobileNav  = document.getElementById('mobile-nav');
+
+function openMobileNav() {
+  if (!navToggle || !mobileNav) return;
+  navToggle.classList.add('open');
+  navToggle.setAttribute('aria-expanded', 'true');
+  mobileNav.classList.add('open');
+  mobileNav.setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeMobileNav() {
+  if (!navToggle || !mobileNav) return;
+  navToggle.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', 'false');
+  mobileNav.classList.remove('open');
+  mobileNav.setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+window.closeMobileNav = closeMobileNav;
+
+if (navToggle) {
+  navToggle.addEventListener('click', () => {
+    const isOpen = navToggle.classList.contains('open');
+    isOpen ? closeMobileNav() : openMobileNav();
+  });
+}
+
+// Close on ESC
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeMobileNav();
+});
+
+/* ----------------------------------------------------------------
+   BACK TO TOP
+---------------------------------------------------------------- */
+const backTop = document.getElementById('back-top');
+
+function updateBackTop() {
+  if (!backTop) return;
+  if (window.scrollY > 400) {
+    backTop.classList.add('show');
+  } else {
+    backTop.classList.remove('show');
+  }
+}
+
+if (backTop) {
+  backTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
+/* ----------------------------------------------------------------
+   SCROLL REVEAL (progressive — only when JS is active)
+---------------------------------------------------------------- */
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  if (!els.length) return;
+
+  if (!window.IntersectionObserver) {
+    // Fallback: show everything
+    els.forEach(el => el.classList.add('visible'));
+    return;
+  }
+
+  // Add hidden style (progressive: element was visible before this ran)
+  els.forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'none';
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  els.forEach(el => io.observe(el));
+}
+
+/* ----------------------------------------------------------------
+   CV AVAILABILITY CHECK
+   HEAD request — hide buttons if file returns 404
+---------------------------------------------------------------- */
+/* ----------------------------------------------------------------
+   CV BUTTON SETUP
+   Buttons are visible by default pointing to Supabase.
+   portfolio-data.js updates href when a CV is uploaded.
+---------------------------------------------------------------- */
+function checkCvAvailability() {
+  // CV activation is handled entirely by portfolio-data.js.
+  // This function intentionally does nothing — kept for compatibility.
+  // portfolio-data.js queries Supabase and updates all CV buttons on load.
+}
+
+/* ----------------------------------------------------------------
+   FOOTER YEAR
+---------------------------------------------------------------- */
+const yearEl = document.getElementById('year');
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ----------------------------------------------------------------
+   TOAST NOTIFICATION
+---------------------------------------------------------------- */
+let toastTimer;
+
+function showToast(msg, type = 'info') {
+  const toast = document.getElementById('toast');
+  if (!toast) return;
+
+  clearTimeout(toastTimer);
+  toast.className = `toast ${type}`;
+  toast.textContent = msg;
+  toast.classList.add('show');
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 4500);
+}
+window.showToast = showToast;
+
+/* ----------------------------------------------------------------
+   CONTACT FORM — EmailJS
+   Service:  Gmail connected in EmailJS dashboard
+   Template: sends {{from_name}}, {{from_email}}, {{message}} to panditdhananjay933@gmail.com
+---------------------------------------------------------------- */
+const EMAILJS_PUBLIC_KEY  = 'YOUR_EMAILJS_PUBLIC_KEY';   // Account → General → Public Key
+const EMAILJS_SERVICE_ID  = 'YOUR_EMAILJS_SERVICE_ID';   // Email Services → Service ID
+const EMAILJS_TEMPLATE_ID = 'YOUR_EMAILJS_TEMPLATE_ID';  // Email Templates → Template ID
+
+function initContactForm() {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+
+  // Initialise EmailJS with your public key
+  if (window.emailjs) {
+    emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const name     = form.querySelector('#cf-name')?.value.trim()    || '';
+    const email    = form.querySelector('#cf-email')?.value.trim()   || '';
+    const message  = form.querySelector('#cf-message')?.value.trim() || '';
+    const honeypot = form.querySelector('[name="_gotcha"]')?.value   || '';
+
+    if (honeypot) return; // Spam bot
+
+    if (!name || !email || !message) {
+      showToast('Please fill in all required fields.', 'error');
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      showToast('Please enter a valid email address.', 'error');
+      return;
+    }
+
+    const submit = document.getElementById('cf-submit');
+    if (submit) {
+      submit.disabled = true;
+      submit.innerHTML = '<span class="spinner"></span> Sending…';
+    }
+
+    try {
+      await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+        from_name:  name,
+        from_email: email,
+        message:    message,
+        to_email:   'panditdhananjay933@gmail.com',
+      });
+
+      showToast('Message sent! I will get back to you soon.', 'success');
+      form.reset();
+    } catch (err) {
+      console.error('EmailJS error:', err);
+      showToast('Message could not be sent. Please email me directly.', 'error');
+    } finally {
+      if (submit) {
+        submit.disabled = false;
+        submit.innerHTML = `
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+          </svg>
+          Send Message`;
+      }
+    }
+  });
+}
+
+/* ----------------------------------------------------------------
+   SCROLL EVENT — unified handler
+---------------------------------------------------------------- */
+let ticking = false;
+
+function onScroll() {
+  if (!ticking) {
+    requestAnimationFrame(() => {
+      updateScrollBar();
+      updateNavbar();
+      updateBackTop();
+      ticking = false;
+    });
+    ticking = true;
+  }
+}
+
+window.addEventListener('scroll', onScroll, { passive: true });
+
+/* ----------------------------------------------------------------
+   INIT
+---------------------------------------------------------------- */
+document.addEventListener('DOMContentLoaded', () => {
+  initReveal();
+  initActiveLinks();
+  initContactForm();
+  checkCvAvailability();
+
+  // Initial state
+  updateNavbar();
+  updateBackTop();
+  updateScrollBar();
+});

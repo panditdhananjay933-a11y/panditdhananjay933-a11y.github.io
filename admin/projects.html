@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Portfolio Admin</title><meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-layout">
+  <aside class="admin-sidebar" id="admin-sidebar">
+    <div class="view-site-bar"><a href="../" target="_blank">← View live site</a></div>
+    <div class="sidebar-logo"><div class="sidebar-logo-mark">PD</div><div><div class="sidebar-logo-name">Pandit Dhananjay</div><div class="sidebar-logo-role">Portfolio Admin</div></div></div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="sidebar-link">🏠 Dashboard</a>
+      <div class="sidebar-section-label">Content</div>
+      <a href="profile.html"   class="sidebar-link">👤 Profile &amp; Photo</a>
+      <a href="cv.html"        class="sidebar-link">📄 CV / Resume</a>
+      <a href="projects.html"  class="sidebar-link active">📋 Projects</a>
+      <a href="research.html"  class="sidebar-link">📚 Research</a>
+      <a href="skills.html"    class="sidebar-link">⚡ Skills</a>
+      <a href="education.html" class="sidebar-link">🎓 Education</a>
+      <a href="documents.html" class="sidebar-link">📁 Documents</a>
+    </nav>
+    <div class="sidebar-footer"><div style="padding:0 1.5rem 1rem;"><button class="btn btn-secondary w-full" id="logout-btn">Sign Out</button></div></div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:.75rem;">
+        <button class="sidebar-toggle" id="sidebar-toggle"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <span class="admin-topbar-title">Projects</span>
+      </div>
+    </div>
+    <div class="admin-content">
+      <div class="page-header"><h2>Projects</h2><p>Add and edit portfolio projects. Published projects appear on your live site immediately.</p></div>
+
+      <!-- Project list -->
+      <div class="card">
+        <div class="card-title">All Projects</div>
+        <div id="projects-list"><div style="padding:1rem;color:#64748b;"><span class="spinner-dark"></span> Loading…</div></div>
+      </div>
+
+      <!-- Add/Edit form -->
+      <div class="card">
+        <div class="card-title flex-between">
+          <span id="form-title">Add New Project</span>
+          <button class="btn btn-secondary" id="p-clear-btn" style="font-size:.8rem;padding:.3rem .7rem;">Clear</button>
+        </div>
+        <input type="hidden" id="edit-id">
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">Project Title *</label><input type="text" id="p-title" class="form-input" placeholder="e.g. AI-Generated Image Detection"></div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="p-status" class="form-input">
+              <option value="research">Research</option>
+              <option value="academic">Academic</option>
+              <option value="personal">Personal</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label class="form-label">Problem Statement (one sentence)</label><input type="text" id="p-problem" class="form-input"></div>
+        <div class="form-group"><label class="form-label">Description</label><textarea id="p-desc" class="form-input" rows="4" placeholder="Technical approach, what you built, key details…"></textarea></div>
+        <div class="form-group"><label class="form-label">Technologies (comma-separated)</label><input type="text" id="p-tech" class="form-input" placeholder="Python, PyTorch, FastAPI"></div>
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">GitHub URL (verified only)</label><input type="url" id="p-github" class="form-input" placeholder="https://github.com/…"></div>
+          <div class="form-group"><label class="form-label">Demo URL (verified only)</label><input type="url" id="p-demo" class="form-input"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Screenshot (optional)</label>
+          <div class="file-drop" id="img-drop"><div class="file-drop-text"><strong>Click to upload image</strong> or drag here</div><div class="file-drop-accept">JPEG, PNG, WebP — max 5 MB</div></div>
+          <input type="file" id="img-input" accept="image/jpeg,image/png,image/webp" class="hidden-file-input">
+          <div id="img-selected" class="text-muted mt-1" style="font-size:.8rem;"></div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group"><label class="form-label">Sort Order (1 = first)</label><input type="number" id="p-order" class="form-input" value="99" min="1" max="999"></div>
+          <div class="form-group" style="display:flex;align-items:center;gap:.6rem;padding-top:1.75rem;">
+            <input type="checkbox" id="p-published" checked style="width:16px;height:16px;cursor:pointer;">
+            <label for="p-published" class="form-label" style="margin:0;cursor:pointer;">Published (visible on site)</label>
+          </div>
+        </div>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="p-save-btn">Save Project</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+'use strict';
+const SB_URL='https://crjtovwkqttpycnbuxvs.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNyanRvdndrcXR0cHljbmJ1eHZzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyODQzOTksImV4cCI6MjExMjg2MDM5OX0.cBOvrL7RyTe2ogBRuR2f-IFtpvbexwpPl3-PPTNNbDg';
+let _sb;function sb(){return _sb||(_sb=window.supabase.createClient(SB_URL,SB_KEY));}
+let _tt;function toast(m,t='info'){const el=document.getElementById('toast');clearTimeout(_tt);el.className='toast '+t;el.textContent=m;el.classList.add('show');_tt=setTimeout(()=>el.classList.remove('show'),4500);}
+function esc(s){return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+document.getElementById('sidebar-toggle')?.addEventListener('click',()=>{document.getElementById('admin-sidebar')?.classList.toggle('open');document.getElementById('sidebar-overlay')?.classList.toggle('show');});
+document.getElementById('sidebar-overlay')?.addEventListener('click',()=>{document.getElementById('admin-sidebar')?.classList.remove('open');document.getElementById('sidebar-overlay')?.classList.remove('show');});
+document.getElementById('logout-btn')?.addEventListener('click',async()=>{await sb().auth.signOut();window.location.href='index.html';});
+
+window.addEventListener('load',async()=>{
+  const {data:sess}=await sb().auth.getSession();
+  if(!sess.session){window.location.href='index.html';return;}
+  loadProjects();
+});
+
+async function loadProjects(){
+  const list=document.getElementById('projects-list');
+  const {data,error}=await sb().from('projects').select('id,title,status,is_published,sort_order').order('sort_order',{ascending:true});
+  if(error||!data?.length){list.innerHTML='<div style="padding:1rem;color:#64748b;">No projects yet. Add one below.</div>';return;}
+  list.innerHTML=data.map(p=>`
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:.875rem 1rem;border-bottom:1px solid #f1f5f9;gap:1rem;flex-wrap:wrap;">
+      <div style="flex:1;">
+        <strong>${esc(p.title)}</strong>
+        <span class="badge badge-slate" style="margin-left:.5rem;">${esc(p.status)}</span>
+        ${p.is_published?'<span class="badge badge-green" style="margin-left:.4rem;">Live</span>':'<span class="badge badge-amber" style="margin-left:.4rem;">Draft</span>'}
+        <div style="font-size:.75rem;color:#94a3b8;margin-top:.2rem;">Order: ${p.sort_order}</div>
+      </div>
+      <div style="display:flex;gap:.4rem;">
+        <button onclick="editProject('${p.id}')" class="btn btn-secondary" style="padding:.3rem .65rem;font-size:.75rem;">Edit</button>
+        <button onclick="deleteProject('${p.id}')" class="btn btn-danger" style="padding:.3rem .65rem;font-size:.75rem;">Delete</button>
+      </div>
+    </div>`).join('');
+}
+
+async function editProject(id){
+  const {data,error}=await sb().from('projects').select('*').eq('id',id).single();
+  if(error){toast('Could not load project.','error');return;}
+  document.getElementById('edit-id').value=data.id;
+  document.getElementById('p-title').value=data.title||'';
+  document.getElementById('p-status').value=data.status||'personal';
+  document.getElementById('p-problem').value=data.problem||'';
+  document.getElementById('p-desc').value=data.description||'';
+  document.getElementById('p-tech').value=data.technologies||'';
+  document.getElementById('p-github').value=data.github_url||'';
+  document.getElementById('p-demo').value=data.demo_url||'';
+  document.getElementById('p-order').value=data.sort_order||99;
+  document.getElementById('p-published').checked=!!data.is_published;
+  document.getElementById('form-title').textContent='Edit Project';
+  document.getElementById('p-save-btn').textContent='Update Project';
+  document.getElementById('p-title').scrollIntoView({behavior:'smooth'});
+}
+window.editProject=editProject;
+
+async function deleteProject(id){
+  if(!confirm('Delete this project?'))return;
+  const {error}=await sb().from('projects').delete().eq('id',id);
+  if(error){toast('Error: '+error.message,'error');return;}
+  toast('Project deleted.','success');loadProjects();
+}
+window.deleteProject=deleteProject;
+
+// Image drop
+let selectedImg=null;
+const imgDrop=document.getElementById('img-drop'),imgInput=document.getElementById('img-input');
+imgDrop.addEventListener('click',()=>imgInput.click());
+imgDrop.addEventListener('dragover',e=>{e.preventDefault();imgDrop.classList.add('drag-over');});
+imgDrop.addEventListener('dragleave',()=>imgDrop.classList.remove('drag-over'));
+imgDrop.addEventListener('drop',e=>{e.preventDefault();imgDrop.classList.remove('drag-over');if(e.dataTransfer.files[0])selectImg(e.dataTransfer.files[0]);});
+imgInput.addEventListener('change',()=>{if(imgInput.files[0])selectImg(imgInput.files[0]);});
+function selectImg(f){if(!['image/jpeg','image/png','image/webp'].includes(f.type)){toast('Image files only.','error');return;}if(f.size>5*1024*1024){toast('Max 5 MB.','error');return;}selectedImg=f;document.getElementById('img-selected').textContent='✅ '+f.name;}
+
+document.getElementById('p-clear-btn').addEventListener('click',clearForm);
+function clearForm(){
+  document.getElementById('edit-id').value='';
+  ['p-title','p-problem','p-desc','p-tech','p-github','p-demo'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('p-status').value='personal';
+  document.getElementById('p-order').value='99';
+  document.getElementById('p-published').checked=true;
+  document.getElementById('form-title').textContent='Add New Project';
+  document.getElementById('p-save-btn').textContent='Save Project';
+  selectedImg=null;document.getElementById('img-selected').textContent='';imgInput.value='';
+}
+
+document.getElementById('p-save-btn').addEventListener('click',async()=>{
+  const title=document.getElementById('p-title').value.trim();
+  if(!title){toast('Title is required.','error');return;}
+  const btn=document.getElementById('p-save-btn');btn.disabled=true;btn.textContent='Saving…';
+  try{
+    let imgUrl=null;
+    if(selectedImg){
+      const path='projects/'+Date.now()+'_'+selectedImg.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+      const {error:upErr}=await sb().storage.from('images').upload(path,selectedImg,{upsert:false,contentType:selectedImg.type});
+      if(upErr)throw new Error('Storage: '+upErr.message);
+      imgUrl=sb().storage.from('images').getPublicUrl(path).data.publicUrl;
+    }
+    const payload={
+      title,
+      status:document.getElementById('p-status').value,
+      problem:document.getElementById('p-problem').value.trim()||null,
+      description:document.getElementById('p-desc').value.trim()||null,
+      technologies:document.getElementById('p-tech').value.trim()||null,
+      github_url:document.getElementById('p-github').value.trim()||null,
+      demo_url:document.getElementById('p-demo').value.trim()||null,
+      sort_order:parseInt(document.getElementById('p-order').value)||99,
+      is_published:document.getElementById('p-published').checked,
+      updated_at:new Date().toISOString(),
+    };
+    if(imgUrl)payload.image_url=imgUrl;
+    const id=document.getElementById('edit-id').value;
+    if(id){
+      const {error}=await sb().from('projects').update(payload).eq('id',id);
+      if(error)throw error;
+      toast('✅ Project updated! Live on portfolio.','success');
+    } else {
+      payload.created_at=new Date().toISOString();
+      const {error}=await sb().from('projects').insert(payload);
+      if(error)throw error;
+      toast('✅ Project added! Live on portfolio.','success');
+    }
+    clearForm();loadProjects();
+  }catch(err){toast('Error: '+err.message,'error');}
+  btn.disabled=false;btn.textContent=document.getElementById('edit-id').value?'Update Project':'Save Project';
+});
+</script>
+</body>
+</html>
