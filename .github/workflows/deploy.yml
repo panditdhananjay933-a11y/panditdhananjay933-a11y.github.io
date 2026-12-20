@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -25,8 +25,6 @@ jobs:
         run: |
           mkdir -p _site
 
-          # Site files are at repository root — copy everything except
-          # source/tooling directories that shouldn't be served publicly.
           rsync -av \
             --exclude='.git' \
             --exclude='.github' \
@@ -38,37 +36,15 @@ jobs:
             --exclude='node_modules' \
             . _site/
 
-          # Note: config.js contains only the public anon key (safe to serve)
-
-          # Ensure CNAME is present so GitHub Pages keeps the custom domain
           echo "panditdhananjay.com.np" > _site/CNAME
-
-          # Ensure .nojekyll is present
           touch _site/.nojekyll
 
-          # Verify required files
-          echo "=== Deployment artifact verification ==="
-          for f in index.html robots.txt sitemap.xml 404.html CNAME; do
-            [ -f "_site/$f" ] && echo "  OK    $f" || echo "  MISSING  $f"
-          done
-          for d in css js assets admin; do
-            [ -d "_site/$d" ] && echo "  OK    $d/" || echo "  MISSING  $d/"
-          done
-          echo "=== Site root ==="
+          echo "=== Deployment artifact ==="
           ls -la _site/
 
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
         with:
-          path: _site
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./_site
+          cname: panditdhananjay.com.np
